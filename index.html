@@ -581,6 +581,7 @@
     r.onerror = reject;
     r.readAsDataURL(file);
   });
+  const siteUrl = () => location.href.split('#')[0] + '#news';
   const attach = (f) => (f && f.data ? `<a class="dl" href="${f.data}" download="${esc(f.name)}">Download ${esc(f.name)}</a>` : '');
 
   /* ---------- Database ---------- */
@@ -751,6 +752,7 @@
           <td><span class="badge ${it.published ? 'on' : 'off'}">${it.published ? 'Published' : 'Hidden'}</span></td>
           <td><div class="actions">
             <button class="btn small" type="button" data-act="pub" data-col="${key}" data-id="${esc(it.id)}">${it.published ? 'Hide' : 'Publish'}</button>
+            ${key === 'posts' ? `<a class="btn small" href="${esc(siteUrl())}" target="_blank" rel="noopener">View</a>` : ''}
             <button class="btn small" type="button" data-act="edit" data-col="${key}" data-id="${esc(it.id)}">Edit</button>
             <button class="btn small danger" type="button" data-act="del" data-col="${key}" data-id="${esc(it.id)}">Delete</button>
           </div></td></tr>`;
@@ -849,6 +851,8 @@
   async function saveCol(form) {
     const key = form.dataset.col;
     const cfg = COLS[key];
+    // Open the tab now, while the click is still a user action, so browsers don't block it.
+    const win = key === 'posts' ? window.open('about:blank', '_blank') : null;
     const id = form.elements.namedItem('__id').value;
     const existing = id ? state[key].find((x) => x.id === id) : null;
     const obj = { id: id || uid(key) };
@@ -859,7 +863,7 @@
       else if (f.type === 'file') {
         const file = el.files[0];
         if (file) {
-          if (file.size > MAX_FILE) { alert('Files must be 2 MB or smaller.'); return; }
+          if (file.size > MAX_FILE) { alert('Files must be 2 MB or smaller.'); if (win) win.close(); return; }
           obj[f.k] = { name: file.name, data: await readFile(file) };
         } else {
           obj[f.k] = existing ? existing[f.k] : null;
@@ -867,9 +871,10 @@
       } else obj[f.k] = el.value.trim();
     }
     obj.published = form.elements.namedItem('published').checked;
-    if (!(await attempt(() => writeItem(key, obj)))) return;
+    if (!(await attempt(() => writeItem(key, obj)))) { if (win) win.close(); return; }
     editing = null;
     await reload();
+    if (win) win.location.href = siteUrl();
   }
 
   async function saveSettings(form) {
