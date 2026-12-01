@@ -1,910 +1,1158 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ostotch Government | Official Government Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ostotch Government | Official Government Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #14503a;
+      --forest-deep: #0b2e21;
+      --forest-soft: #e6f0ea;
+      --gold: #d4a94f;
+      --gold-soft: #fbf4e2;
+      --red: #9e1b1b;
+      --red-soft: #fbeceb;
+      --ink: #16201c;
+      --muted: #5f6b65;
+      --line: #e2e6e3;
+      --stone: #f5f7f6;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(11, 46, 33, .06), 0 10px 30px -14px rgba(11, 46, 33, .25);
+      --shadow-lg: 0 2px 6px rgba(11, 46, 33, .08), 0 30px 60px -20px rgba(11, 46, 33, .45);
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); line-height: 1.6; background: #fff; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; color: var(--forest); line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+    a { color: var(--forest); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .pre { white-space: pre-line; }
 
-<style>
-:root{--forest:#14503a;--forest-deep:#0b2e21;--forest-soft:#e6f0ea;--gold:#d4a94f;--gold-soft:#fbf4e2;--red:#9e1b1b;--red-soft:#fbeceb;--ink:#16201c;--muted:#5f6b65;--line:#e2e6e3;--stone:#f5f7f6;--radius:14px;--shadow:0 1px 2px rgba(11,46,33,.06),0 10px 30px -14px rgba(11,46,33,.25);--shadow-lg:0 2px 6px rgba(11,46,33,.08),0 30px 60px -20px rgba(11,46,33,.45);--ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--forest);line-height:1.15;margin:0;letter-spacing:-.01em}
-a{color:var(--forest)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.pre{white-space:pre-line}
-.utility{background:var(--forest-deep);color:#fff;font-size:13px}
-.utility .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:44px}
-.official{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11px;display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.9)}
-.official:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,169,79,.2)}
-.utility-right{display:flex;align-items:center;gap:10px}
-.langs{display:flex;align-items:center;margin-right:8px}
-.langs button{background:none;border:0;color:rgba(255,255,255,.6);font:inherit;padding:6px 9px;cursor:pointer}
-.langs button:hover{color:#fff}
-.langs button[aria-pressed=true]{color:var(--gold);font-weight:600}
-.langs span{color:rgba(255,255,255,.25)}
-.pill{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22);padding:6px 13px;font-size:13px;background:none;cursor:pointer;font:inherit;border-radius:8px}
-.pill:hover{background:rgba(255,255,255,.08)}
-.pill.gold{background:linear-gradient(135deg,#e0b865,var(--gold));border-color:transparent;color:var(--forest-deep);font-weight:600}
-.masthead{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
-.masthead .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
-.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
-.seal{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 16px -8px rgba(11,46,33,.35)}
-.brand-name{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:700;color:var(--forest);text-transform:uppercase;display:block}
-.brand-sub{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
-.menu-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;padding:11px 16px;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;border-radius:10px}
-.menu-btn:hover{border-color:var(--forest);color:var(--forest);box-shadow:var(--shadow)}
-.drawer{border-bottom:1px solid var(--line);background:#fff;box-shadow:0 20px 40px -20px rgba(11,46,33,.3)}
-.drawer ul{list-style:none;margin:0 auto;padding:10px 24px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 24px;max-width:1200px}
-.drawer a{display:flex;justify-content:space-between;padding:14px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
-.drawer a:hover{background:var(--forest-soft);color:var(--forest)}
-.banner{background:linear-gradient(90deg,var(--red),#7f1414);color:#fff;text-align:center;padding:11px 16px;font-size:14px;font-weight:500}
-.hero{position:relative;min-height:620px;display:flex;align-items:center;color:#fff;background:var(--forest-deep) var(--hero-photo,none) center/cover no-repeat;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 12% 18%,rgba(212,169,79,.16),transparent 60%),linear-gradient(100deg,rgba(8,36,26,.95),rgba(8,36,26,.78) 52%,rgba(8,36,26,.52))}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(to top,#fff,transparent);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;padding-top:80px;padding-bottom:110px}
-.eyebrow{display:flex;align-items:center;gap:14px;color:var(--gold);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin-bottom:22px}
-.eyebrow:before{content:"";width:44px;height:1px;background:var(--gold)}
-.hero h1{color:#fff;font-size:clamp(40px,5.6vw,66px);font-weight:600;max-width:900px;line-height:1.05}
-.hero p.lead{color:rgba(255,255,255,.85);font-size:19px;max-width:620px;margin:24px 0 36px;font-weight:300}
-.cta{display:flex;flex-wrap:wrap;gap:14px}
-.hbtn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid transparent;border-radius:10px;transition:.2s}
-.hbtn:hover{transform:translateY(-2px)}
-.hbtn.primary{background:linear-gradient(135deg,#b52a2a,var(--red));color:#fff;box-shadow:0 12px 28px -10px rgba(158,27,27,.7)}
-.hbtn.outline{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
-section.block{padding:88px 0}
-section.alt{background:var(--stone)}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:36px}
-.section-head h2{font-size:36px;position:relative;padding-bottom:14px;margin-bottom:-15px}
-.section-head h2:after{content:"";position:absolute;left:0;bottom:-1px;width:56px;height:3px;background:var(--gold);border-radius:2px}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card h3{font-size:21px;margin-bottom:8px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.meta{font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:500}
-.tag{display:inline-block;font-size:11px;font-weight:600;color:var(--forest);background:var(--forest-soft);padding:4px 10px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;border-radius:999px}
-.tag.red{color:var(--red);background:var(--red-soft)}
-.article-read{display:inline-block;margin-top:18px;color:var(--forest);font-weight:600;text-decoration:none}
-.article-read:hover{text-decoration:underline}
-.empty{color:var(--muted);padding:30px;border:1px dashed #cdd6d0;background:#fff;margin:0;border-radius:var(--radius);text-align:center}
-.list{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.item{padding:26px 30px;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
-.item h3{font-size:20px;margin:6px 0 4px}
-.item p{margin:4px 0 0;color:var(--muted)}
-.dl{display:inline-flex;gap:6px;margin-top:12px;font-weight:600;color:var(--red);text-decoration:none;font-size:14px}
-.dl:before{content:"↓"}
-.people{list-style:none;padding:0;margin:14px 0 0}
-.people li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:8px}
-.onh{background:radial-gradient(800px 420px at 90% 0%,rgba(212,169,79,.18),transparent 60%),var(--forest);color:#fff;padding:96px 0;overflow:hidden}
-.onh h2{color:#fff;font-size:44px;margin-bottom:16px}
-.onh p{color:rgba(255,255,255,.85);max-width:720px;margin:0 0 14px;font-size:17px}
-.onh .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}
-.onh .card h3,.onh .section-head h2{color:#fff}
-.onh .card p,.onh .people li{color:rgba(255,255,255,.8)}
-.split{display:grid;gap:24px;grid-template-columns:1.4fr 1fr;align-items:start}
-form.contact{display:grid;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
-label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
-input,textarea,select{width:100%;padding:12px 14px;border:1px solid #d3dbd6;font:inherit;background:#fff;color:var(--ink);border-radius:10px}
-input[type=checkbox],input[type=file]{width:auto}
-input[type=checkbox]{accent-color:var(--forest)}
-textarea{min-height:120px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 4px rgba(20,80,58,.14)}
-.submit{background:linear-gradient(135deg,var(--forest),var(--forest-deep));color:#fff;border:0;padding:14px 28px;font:inherit;font-weight:600;cursor:pointer;justify-self:start;border-radius:10px}
-.thanks{background:var(--forest-soft);color:var(--forest);padding:14px 18px;border-radius:10px;font-weight:500}
-details{border-bottom:1px solid var(--line);padding:18px 4px}
-summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between}
-summary:after{content:"+";color:var(--gold);font-size:22px}
-details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--muted);margin:12px 0 0}
-footer{background:var(--forest-deep);color:rgba(255,255,255,.78);padding:64px 0 0;font-size:14px}
-footer .cols{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding-bottom:44px}
-footer h4{color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
-footer a{color:#fff;text-decoration:none;display:block;padding:4px 0}
-footer .fine{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;font-size:12px;color:rgba(255,255,255,.5)}
-.article-page{min-height:65vh;padding:70px 0 100px;background:var(--stone)}
-.article-container{max-width:850px;margin:0 auto;background:#fff;padding:48px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.article-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:32px;color:var(--forest);font-weight:600;text-decoration:none}
-.article-back:hover{text-decoration:underline}
-.article-title{font-size:clamp(32px,5vw,48px);margin:16px 0}
-.article-body{font-size:17px;line-height:1.9;color:var(--ink);margin-top:28px;overflow-wrap:anywhere}
-body.article-mode main>section:not(#articlePage),body.article-mode footer{display:none}
-.modal{position:fixed;inset:0;background:rgba(8,36,26,.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:300}
-.modal .box{background:#fff;width:100%;max-width:400px;padding:36px;border-radius:18px;box-shadow:var(--shadow-lg);border-top:4px solid var(--gold)}
-.modal .box h2{font-size:30px}
-.modal .box form{display:grid;gap:16px;margin-top:22px}
-.err{color:var(--red);font-size:14px;margin:0;min-height:20px}
-.admin{position:fixed;inset:0;z-index:200;background:#f2f5f3;display:flex;overflow:hidden}
-.admin aside{width:270px;background:linear-gradient(180deg,#0f3d2c,#0a2a1e);color:#fff;display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
-.admin aside .head{padding:28px 24px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
-.admin aside .head span{display:block;color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
-.admin aside .head strong{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;margin-top:4px}
-.admin aside nav{display:flex;flex-direction:column;padding:14px 0;gap:2px}
-.admin aside nav button{background:none;border:0;color:rgba(255,255,255,.72);text-align:left;padding:11px 14px;margin:0 12px;font:inherit;font-size:14px;cursor:pointer;border-radius:8px}
-.admin aside nav button.active{background:rgba(212,169,79,.16);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--gold)}
-.admin aside .logout{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);border-radius:0;color:#f3b6b6;padding:16px 24px}
-.admin main{flex:1;overflow-y:auto;padding:40px 48px;background:#f2f5f3}
-.admin main>*{max-width:1040px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.toolbar h2{font-size:30px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid #d3dbd6;background:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;color:var(--ink);text-decoration:none;border-radius:9px;box-shadow:0 1px 2px rgba(11,46,33,.05)}
-.btn:hover{border-color:var(--forest)}
-.btn.primary{background:linear-gradient(135deg,var(--forest),var(--forest-deep));color:#fff;border-color:transparent}
-.btn.danger{color:var(--red)}
-.btn.small{padding:6px 11px;font-size:13px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;display:grid;gap:18px;box-shadow:var(--shadow)}
-.panel .check{display:flex;align-items:center;gap:10px;font-weight:500;margin:0;cursor:pointer}
-.panel .check input{width:18px;height:18px}
-.field{display:grid;gap:6px}
-.field .hint{font-size:13px;color:var(--muted);margin:0}
-.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:30px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
-.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:40px;color:var(--forest)}
-.stat span{font-size:13px;color:var(--muted)}
-table.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px;box-shadow:var(--shadow)}
-table.tbl th{background:#f7f9f8;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--line)}
-table.tbl td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
-table.tbl tr:last-child td{border-bottom:0}
-table.tbl .actions{justify-content:flex-end;flex-wrap:nowrap}
-.badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
-.badge.on{background:var(--forest-soft);color:var(--forest)}
-.badge.off{background:#eceeed;color:var(--muted)}
-.admin-note{background:var(--gold-soft);border:1px solid #efdca8;border-left:4px solid var(--gold);padding:14px 18px;font-size:14px;color:#5c4a18;margin-bottom:26px;border-radius:10px}
-@media(max-width:900px){.utility .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}.utility-right .hide-sm{display:none}.masthead .wrap{height:auto;padding-top:16px;padding-bottom:16px}.brand-name{font-size:17px}.menu-btn .label{display:none}.hero{min-height:500px}.hero .wrap{padding-top:60px;padding-bottom:90px}.section-head h2{font-size:28px}section.block{padding:64px 0}.split{grid-template-columns:1fr}.admin{flex-direction:column}.admin aside{width:100%;max-height:40vh}.admin main{padding:22px}.onh h2{font-size:34px}}
-@media(max-width:600px){.article-container{padding:26px 20px}.article-page{padding:35px 0 60px}.article-container .article-title{font-size:32px}table.tbl{font-size:12px}table.tbl td,table.tbl th{padding:9px 7px}.admin main{padding:14px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+    /* Utility bar */
+    .utility { background: var(--forest-deep); color: #fff; font-size: 13px; }
+    .utility .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 44px; }
+    .official { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.9); }
+    .official::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(212,169,79,.2); }
+    .utility-right { display: flex; align-items: center; gap: 10px; }
+    .langs { display: flex; align-items: center; margin-right: 8px; }
+    .langs button { background: none; border: 0; color: rgba(255,255,255,.6); font: inherit; padding: 6px 9px; cursor: pointer; transition: color .2s; }
+    .langs button:hover { color: #fff; }
+    .langs button[aria-pressed="true"] { color: var(--gold); font-weight: 600; }
+    .langs span { color: rgba(255,255,255,.25); }
+    .pill { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.22); padding: 6px 13px; font-size: 13px; background: none; cursor: pointer; font: inherit; border-radius: 8px; transition: background .2s, border-color .2s; }
+    .pill:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); }
+    .pill.gold { background: linear-gradient(135deg, #e0b865, var(--gold)); border-color: transparent; color: var(--forest-deep); font-weight: 600; }
+    .pill.gold:hover { filter: brightness(1.05); background: linear-gradient(135deg, #e0b865, var(--gold)); }
+
+    /* Masthead */
+    .masthead { background: rgba(255,255,255,.88); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+    .masthead .wrap { display: flex; align-items: center; justify-content: space-between; height: 92px; }
+    .brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+    .seal { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 16px -8px rgba(11,46,33,.35); }
+    .brand-name { font-family: "Fraunces", Georgia, serif; font-size: 22px; font-weight: 700; color: var(--forest); letter-spacing: .01em; text-transform: uppercase; display: block; }
+    .brand-sub { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .menu-btn { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: #fff; padding: 11px 16px; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; border-radius: 10px; transition: border-color .2s, box-shadow .2s, color .2s; }
+    .menu-btn:hover { border-color: var(--forest); color: var(--forest); box-shadow: var(--shadow); }
+    .drawer { border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 20px 40px -20px rgba(11,46,33,.3); animation: drop .3s var(--ease); }
+    .drawer[hidden] { display: none; }
+    .drawer ul { list-style: none; margin: 0 auto; padding: 10px 24px 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 24px; max-width: 1200px; }
+    .drawer a { display: flex; align-items: center; justify-content: space-between; padding: 14px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 500; transition: background .2s, color .2s; }
+    .drawer a::after { content: "→"; color: var(--gold); opacity: 0; transform: translateX(-6px); transition: .25s var(--ease); }
+    .drawer a:hover { background: var(--forest-soft); color: var(--forest); }
+    .drawer a:hover::after { opacity: 1; transform: none; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+    /* Banner */
+    .banner { background: linear-gradient(90deg, var(--red), #7f1414); color: #fff; text-align: center; padding: 11px 16px; font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+
+    /* Hero */
+    .hero { position: relative; min-height: 620px; display: flex; align-items: center; color: #fff; background: var(--forest-deep) var(--hero-photo, none) center / cover no-repeat; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 500px at 12% 18%, rgba(212,169,79,.16), transparent 60%), linear-gradient(100deg, rgba(8,36,26,.95) 0%, rgba(8,36,26,.78) 52%, rgba(8,36,26,.52) 100%); }
+    .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to top, #fff, rgba(255,255,255,0)); pointer-events: none; }
+    .hero .wrap { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 110px; }
+    .hero .wrap > * { animation: fadeUp .8s var(--ease) both; }
+    .hero .wrap > :nth-child(2) { animation-delay: .1s; }
+    .hero .wrap > :nth-child(3) { animation-delay: .2s; }
+    .hero .wrap > :nth-child(4) { animation-delay: .3s; }
+    .eyebrow { display: flex; align-items: center; gap: 14px; color: var(--gold); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; margin-bottom: 22px; }
+    .eyebrow::before { content: ""; width: 44px; height: 1px; background: var(--gold); }
+    .hero h1 { color: #fff; font-size: clamp(40px, 5.6vw, 66px); font-weight: 600; max-width: 900px; line-height: 1.05; }
+    .hero p.lead { color: rgba(255,255,255,.85); font-size: 19px; max-width: 620px; margin: 24px 0 36px; font-weight: 300; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hbtn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 26px; font-weight: 600; text-decoration: none; font-size: 15px; border: 1px solid transparent; border-radius: 10px; transition: transform .2s var(--ease), box-shadow .25s, background .2s; }
+    .hbtn:hover { transform: translateY(-2px); }
+    .hbtn.primary { background: linear-gradient(135deg, #b52a2a, var(--red)); color: #fff; box-shadow: 0 12px 28px -10px rgba(158,27,27,.7); }
+    .hbtn.primary:hover { box-shadow: 0 16px 34px -10px rgba(158,27,27,.85); }
+    .hbtn.outline { color: #fff; border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.06); backdrop-filter: blur(6px); }
+    .hbtn.outline:hover { background: rgba(255,255,255,.14); }
+    .hbtn.light { background: #fff; color: var(--forest); box-shadow: 0 12px 28px -12px rgba(0,0,0,.4); }
+
+    /* Sections */
+    section.block { padding: 88px 0; }
+    section.alt { background: var(--stone); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 36px; }
+    .section-head h2 { font-size: 36px; position: relative; padding-bottom: 14px; margin-bottom: -15px; }
+    .section-head h2::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 56px; height: 3px; background: var(--gold); border-radius: 2px; }
+    .section-head a { color: var(--forest); font-weight: 600; text-decoration: none; font-size: 14px; }
+    .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; position: relative; overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--forest), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+    .card:hover::before { transform: scaleX(1); }
+    .card h3 { font-size: 21px; margin-bottom: 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--forest); background: var(--forest-soft); padding: 4px 10px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .08em; border-radius: 999px; }
+    .tag.red { color: var(--red); background: var(--red-soft); }
+    .list { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .item { padding: 26px 30px; border-bottom: 1px solid var(--line); transition: background .2s; }
+    .item:last-child { border-bottom: 0; }
+    .item:hover { background: #fbfcfb; }
+    .item h3 { font-size: 20px; margin: 6px 0 4px; }
+    .item p { margin: 4px 0 0; color: var(--muted); }
+    .dl { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 600; color: var(--red); text-decoration: none; font-size: 14px; }
+    .dl::before { content: "↓"; }
+    .dl:hover { text-decoration: underline; }
+    .empty { color: var(--muted); padding: 30px; border: 1px dashed #cdd6d0; background: #fff; margin: 0; border-radius: var(--radius); text-align: center; }
+    .people { list-style: none; padding: 0; margin: 14px 0 0; }
+    .people li { padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* ONH */
+    .onh { position: relative; background: radial-gradient(800px 420px at 90% 0%, rgba(212,169,79,.18), transparent 60%), var(--forest); color: #fff; padding: 96px 0; overflow: hidden; }
+    .onh .eyebrow { color: var(--gold); }
+    .onh h2 { color: #fff; font-size: 44px; margin-bottom: 16px; }
+    .onh p { color: rgba(255,255,255,.85); max-width: 720px; margin: 0 0 14px; font-size: 17px; }
+    .onh .card { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: #fff; backdrop-filter: blur(6px); }
+    .onh .card h3 { color: #fff; }
+    .onh .card p { color: rgba(255,255,255,.75); }
+    .onh .card:hover { box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+    .onh .people li { border-color: rgba(255,255,255,.14); color: #fff; }
+    .onh .section-head h2 { color: #fff; }
+
+    /* Forms */
+    .split { display: grid; gap: 24px; grid-template-columns: 1.4fr 1fr; align-items: start; }
+    form.contact { display: grid; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+    label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; color: var(--ink); }
+    input, textarea, select { width: 100%; padding: 12px 14px; border: 1px solid #d3dbd6; font: inherit; background: #fff; color: var(--ink); border-radius: 10px; transition: border-color .2s, box-shadow .2s; }
+    input[type="checkbox"], input[type="file"] { width: auto; }
+    input[type="checkbox"] { accent-color: var(--forest); }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 4px rgba(20,80,58,.14); }
+    .submit { background: linear-gradient(135deg, var(--forest), var(--forest-deep)); color: #fff; border: 0; padding: 14px 28px; font: inherit; font-weight: 600; cursor: pointer; justify-self: start; border-radius: 10px; box-shadow: 0 12px 24px -12px rgba(11,46,33,.7); transition: transform .2s var(--ease), box-shadow .2s; }
+    .submit:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -12px rgba(11,46,33,.8); }
+    .thanks { background: var(--forest-soft); color: var(--forest); padding: 14px 18px; border-radius: 10px; font-weight: 500; }
+    details { border-bottom: 1px solid var(--line); padding: 18px 4px; transition: background .2s; }
+    details[open] { background: #fbfcfb; }
+    summary { cursor: pointer; font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; color: var(--gold); font-size: 22px; line-height: 1; transition: transform .25s var(--ease); }
+    details[open] summary::after { transform: rotate(45deg); }
+    summary::-webkit-details-marker { display: none; }
+    details p { color: var(--muted); margin: 12px 0 0; }
+
+    /* Footer */
+    footer { background: var(--forest-deep); color: rgba(255,255,255,.78); padding: 64px 0 0; font-size: 14px; position: relative; }
+    footer::before { content: ""; position: absolute; top: -4px; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--forest), var(--gold), var(--forest)); }
+    footer .cols { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding-bottom: 44px; }
+    footer h4 { color: var(--gold); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 16px; font-family: "Inter", sans-serif; font-weight: 600; }
+    footer a { color: #fff; text-decoration: none; display: block; padding: 4px 0; transition: color .2s, padding-left .2s; }
+    footer a:hover { color: var(--gold); padding-left: 4px; }
+    footer .fine { border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0; font-size: 12px; color: rgba(255,255,255,.5); }
+
+    /* Login modal */
+    .modal { position: fixed; inset: 0; background: rgba(8,36,26,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 300; animation: fade .25s var(--ease); }
+    .modal .box { background: #fff; width: 100%; max-width: 400px; padding: 36px; border-radius: 18px; box-shadow: var(--shadow-lg); border-top: 4px solid var(--gold); animation: pop .35s var(--ease); }
+    .modal .box h2 { font-size: 30px; margin-bottom: 6px; }
+    .modal .box form { display: grid; gap: 16px; margin-top: 22px; }
+    .err { color: var(--red); font-size: 14px; margin: 0; min-height: 20px; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    /* Admin */
+    .admin { position: fixed; inset: 0; z-index: 200; background: #f2f5f3; display: flex; overflow: hidden; animation: fade .3s var(--ease); }
+    .admin aside { width: 270px; background: linear-gradient(180deg, #0f3d2c 0%, #0a2a1e 100%); color: #fff; display: flex; flex-direction: column; overflow-y: auto; flex-shrink: 0; box-shadow: 8px 0 30px -12px rgba(0,0,0,.25); }
+    .admin aside .head { padding: 28px 24px 22px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .admin aside .head span { display: block; color: var(--gold); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+    .admin aside .head strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 20px; font-weight: 600; margin-top: 4px; }
+    .admin aside nav { display: flex; flex-direction: column; padding: 14px 0; gap: 2px; }
+    .admin aside nav button { background: none; border: 0; color: rgba(255,255,255,.72); text-align: left; padding: 11px 14px; margin: 0 12px; font: inherit; font-size: 14px; cursor: pointer; border-radius: 8px; transition: background .2s, color .2s; }
+    .admin aside nav button:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .admin aside nav button.active { background: rgba(212,169,79,.16); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--gold); }
+    .admin aside .logout { margin-top: auto; border-top: 1px solid rgba(255,255,255,.08); border-radius: 0; margin-left: 0; margin-right: 0; color: #f3b6b6; padding: 16px 24px; }
+    .admin main { flex: 1; overflow-y: auto; padding: 40px 48px; background: radial-gradient(900px 400px at 100% 0%, rgba(20,80,58,.06), transparent 60%), #f2f5f3; }
+    .admin main > * { max-width: 1040px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .toolbar h2 { font-size: 30px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border: 1px solid #d3dbd6; background: #fff; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; color: var(--ink); text-decoration: none; border-radius: 9px; box-shadow: 0 1px 2px rgba(11,46,33,.05); transition: transform .15s var(--ease), box-shadow .2s, border-color .2s, background .2s; }
+    .btn:hover { border-color: var(--forest); transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(11,46,33,.35); }
+    .btn:active { transform: translateY(0); }
+    .btn.primary { background: linear-gradient(135deg, var(--forest), var(--forest-deep)); color: #fff; border-color: transparent; box-shadow: 0 8px 18px -10px rgba(11,46,33,.8); }
+    .btn.primary:hover { border-color: transparent; }
+    .btn.danger { color: var(--red); }
+    .btn.danger:hover { background: var(--red-soft); border-color: #e7b5b5; }
+    .btn.small { padding: 6px 11px; font-size: 13px; border-radius: 7px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px; display: grid; gap: 18px; box-shadow: var(--shadow); }
+    .panel .check { display: flex; align-items: center; gap: 10px; font-weight: 500; margin: 0; cursor: pointer; }
+    .panel .check input { width: 18px; height: 18px; }
+    .field { display: grid; gap: 6px; }
+    .field .hint { font-size: 13px; color: var(--muted); margin: 0; }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 30px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; position: relative; overflow: hidden; box-shadow: var(--shadow); transition: transform .25s var(--ease); }
+    .stat:hover { transform: translateY(-3px); }
+    .stat::after { content: ""; position: absolute; right: -26px; top: -26px; width: 92px; height: 92px; border-radius: 50%; background: var(--forest-soft); }
+    .stat b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 40px; color: var(--forest); font-weight: 600; line-height: 1.1; position: relative; z-index: 1; }
+    .stat span { font-size: 13px; color: var(--muted); font-weight: 500; position: relative; z-index: 1; }
+    table.tbl { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 14px; box-shadow: var(--shadow); }
+    table.tbl th { background: #f7f9f8; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); padding: 14px 16px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    table.tbl td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    table.tbl tr:last-child td { border-bottom: 0; }
+    table.tbl tbody tr { transition: background .15s; }
+    table.tbl tbody tr:hover td { background: #fafbfa; }
+    table.tbl .actions { justify-content: flex-end; flex-wrap: nowrap; }
+    table.tbl td strong { color: var(--ink); font-weight: 600; }
+    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .badge.on { background: var(--forest-soft); color: var(--forest); }
+    .badge.off { background: #eceeed; color: var(--muted); }
+    .admin-note { background: var(--gold-soft); border: 1px solid #efdca8; border-left: 4px solid var(--gold); padding: 14px 18px; font-size: 14px; color: #5c4a18; margin-bottom: 26px; border-radius: 10px; }
+    .admin .panel p.meta { margin: 0; }
+
+    @media (max-width: 900px) {
+      .utility .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+      .utility-right .hide-sm { display: none; }
+      .masthead .wrap { height: auto; padding-top: 16px; padding-bottom: 16px; }
+      .brand-name { font-size: 17px; }
+      .menu-btn .label { display: none; }
+      .hero { min-height: 500px; }
+      .hero .wrap { padding-top: 60px; padding-bottom: 90px; }
+      .section-head h2 { font-size: 28px; }
+      section.block { padding: 64px 0; }
+      .split { grid-template-columns: 1fr; }
+      .admin { flex-direction: column; }
+      .admin aside { width: 100%; max-height: 50vh; }
+      .admin main { padding: 22px; }
+      .onh h2 { font-size: 34px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    /* Post cards */
+    a.pcard { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 230px; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+    a.pcard::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--forest), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+    a.pcard:hover, a.pcard:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; outline: none; }
+    a.pcard:hover::before, a.pcard:focus-visible::before { transform: scaleX(1); }
+    a.pcard h3 { font-size: 21px; line-height: 1.25; color: var(--forest); }
+    .pk { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+    .pintro { margin: 0; color: var(--muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .pview { margin-top: auto; padding-top: 14px; display: flex; justify-content: flex-end; opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+    .pview-btn { background: linear-gradient(135deg, var(--forest), var(--forest-deep)); color: #fff; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 9px; }
+    a.pcard:hover .pview, a.pcard:focus-visible .pview { opacity: 1; transform: none; }
+    @media (hover: none) { .pview { opacity: 1; transform: none; } }
+    .onh a.pcard { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: #fff; }
+    .onh a.pcard h3 { color: #fff; }
+    .onh .pk { color: var(--gold); }
+    .onh .pintro { color: rgba(255,255,255,.78); }
+    .onh a.pcard:hover { box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+
+    /* Item page */
+    .detail { min-height: 70vh; padding: 56px 0 110px; background: #fff; }
+    .detail .back { display: inline-flex; align-items: center; gap: 6px; color: var(--forest); font-weight: 600; text-decoration: none; font-size: 14px; margin-bottom: 34px; padding: 8px 14px; border-radius: 8px; background: var(--forest-soft); }
+    .detail .back:hover { background: #d6e8dc; }
+    .detail .kicker { color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
+    .detail h1 { font-size: clamp(34px, 4.5vw, 52px); max-width: 900px; }
+    .dmeta { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 30px; }
+    .dmeta span { background: var(--stone); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--muted); font-weight: 500; }
+    .dbody { max-width: 760px; font-size: 18px; line-height: 1.75; }
+    .dbody p { white-space: pre-line; margin: 0 0 18px; }
+    .dsub { font-size: 22px; margin: 36px 0 14px; }
+    .detail .dl { margin-top: 20px; }
+  </style>
 </head>
-
 <body>
+
 <div class="utility">
- <div class="wrap">
-  <div class="official">Official Government Portal</div>
-  <div class="utility-right">
-   <div class="langs" role="group" aria-label="Language">
-    <button type="button" aria-pressed="true">English</button><span>|</span>
-    <button type="button" aria-pressed="false">Français</button><span>|</span>
-    <button type="button" aria-pressed="false">العربية</button>
-   </div>
-   <a class="pill hide-sm" href="#contact">Accessibility</a>
-   <a class="pill hide-sm" href="#legislation">Search Portal</a>
-   <button class="pill gold" id="adminBtn" type="button">Admin Area</button>
+  <div class="wrap">
+    <div class="official">Official Government Portal</div>
+    <div class="utility-right">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" aria-pressed="true">English</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" aria-pressed="false">Français</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" aria-pressed="false">العربية</button>
+      </div>
+      <a class="pill hide-sm" href="#contact">Accessibility</a>
+      <a class="pill hide-sm" href="#legislation">Search Portal</a>
+      <button class="pill gold" id="adminBtn" type="button">Admin Area</button>
+    </div>
   </div>
- </div>
 </div>
 
 <header class="masthead">
- <div class="wrap">
-  <a class="brand" href="#home" aria-label="Ostotch Government home">
-   <span class="seal" aria-hidden="true">
-    <svg width="34" height="40" viewBox="0 0 34 40">
-     <path d="M17 2 L31 8 V20 C31 30 25 36 17 39 C9 36 3 30 3 20 V8 Z" fill="#14503a" stroke="#c9a24a" stroke-width="1.5"/>
-     <path d="M17 9 L24 13 V21 C24 26 21 29 17 31 C13 29 10 26 10 21 V13 Z" fill="#9e1b1b"/>
-     <rect x="15.5" y="15" width="3" height="11" fill="#c9a24a"/>
-    </svg>
-   </span>
-   <span><span class="brand-name">Ostotch Government</span><span class="brand-sub">Official Government Portal</span></span>
-  </a>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">☰ <span class="label">Menu</span></button>
- </div>
- <nav class="drawer" id="drawer" aria-label="Main" hidden>
-  <ul>
-   <li><a href="#government">Government</a></li>
-   <li><a href="#institutions">Institutions</a></li>
-   <li><a href="#news">News &amp; Press</a></li>
-   <li><a href="#legislation">Legislation</a></li>
-   <li><a href="#publications">Publications</a></li>
-   <li><a href="#onh">ONH 2027</a></li>
-   <li><a href="#contact">Contact</a></li>
-  </ul>
- </nav>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Ostotch Government home">
+      <span class="seal" aria-hidden="true">
+        <svg width="34" height="40" viewBox="0 0 34 40">
+          <path d="M17 2 L31 8 V20 C31 30 25 36 17 39 C9 36 3 30 3 20 V8 Z" fill="#14503a" stroke="#c9a24a" stroke-width="1.5"/>
+          <path d="M17 9 L24 13 V21 C24 26 21 29 17 31 C13 29 10 26 10 21 V13 Z" fill="#9e1b1b"/>
+          <rect x="15.5" y="15" width="3" height="11" fill="#c9a24a"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">Ostotch Government</span>
+        <span class="brand-sub">Official Government Portal</span>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span class="label">Menu</span>
+    </button>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Main" hidden>
+    <ul>
+      <li><a href="#government">Government</a></li>
+      <li><a href="#institutions">Institutions</a></li>
+      <li><a href="#news">News &amp; Press</a></li>
+      <li><a href="#legislation">Legislation</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#onh">ONH 2027</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
 <div class="banner" id="banner" hidden><span id="bannerText"></span></div>
 
-<main>
- <section id="home" class="hero">
-  <div class="wrap">
-   <div class="eyebrow">Official Government Portal</div>
-   <h1 id="heroTitle">Welcome to the Ostotch Government</h1>
-   <p class="lead" id="heroText"></p>
-   <div class="cta">
-    <a class="hbtn primary" href="#government">Discover the Government</a>
-    <a class="hbtn outline" href="#news">Latest Announcements</a>
-   </div>
-  </div>
- </section>
-
- <!-- Individual article page -->
- <section id="articlePage" class="article-page" hidden>
-  <div class="wrap"><article class="article-container" id="articleContent"></article></div>
- </section>
-
- <section class="block">
-  <div class="wrap">
-   <div class="section-head"><h2>About Ostotch Government</h2></div>
-   <p style="max-width:780px;font-size:18px;margin:0">Ostotch Government serves the residents of a fictional community through its elected council, its public institutions and transparent public services.</p>
-  </div>
- </section>
-
- <section id="news" class="block alt"><div class="wrap"><div class="section-head"><h2>Announcements &amp; News</h2></div><div class="grid" id="newsList"></div></div></section>
- <section id="government" class="block"><div class="wrap"><div class="section-head"><h2>Government</h2></div><div class="grid" id="govList"></div></div></section>
- <section id="institutions" class="block alt"><div class="wrap"><div class="section-head"><h2>Government Institutions</h2></div><div class="grid" id="instList"></div></div></section>
- <section id="legislation" class="block"><div class="wrap"><div class="section-head"><h2>Legislation</h2></div><div class="list" id="lawList"></div></div></section>
- <section id="publications" class="block alt"><div class="wrap"><div class="section-head"><h2>Publications</h2></div><div class="list" id="pubList"></div></div></section>
-
- <section id="onh" class="onh">
-  <div class="wrap">
-   <div class="eyebrow">ONH 2027 · First Edition</div>
-   <h2>Ostotch National Honors</h2>
-   <p>The Ostotch National Honors celebrate people and organisations who strengthen the community.</p>
-   <div class="grid" id="onhCats" style="margin-top:28px"></div>
-   <div style="margin-top:36px"><h3 style="color:#fff;font-size:24px;margin-bottom:12px">Winners</h3><div id="onhWinners"></div></div>
-  </div>
- </section>
-
- <section id="contact" class="block">
-  <div class="wrap">
-   <div class="section-head"><h2>Contact</h2></div>
-   <div class="split">
-    <form class="contact" id="contactForm" novalidate>
-     <div><label for="name">Full name</label><input id="name" type="text"></div>
-     <div><label for="email">Email address</label><input id="email" type="email"></div>
-     <div><label for="message">Message</label><textarea id="message"></textarea></div>
-     <button class="submit" type="button" id="contactSend">Send message</button>
-     <div class="thanks" id="thanks" role="status" hidden>Thank you. Your message has been received.</div>
-    </form>
-    <div class="card">
-     <h3>Official contact information</h3>
-     <p style="margin-top:14px"><strong style="color:var(--ink)">Address</strong><br><span id="cAddress"></span></p>
-     <p style="margin-top:14px"><strong style="color:var(--ink)">Email</strong><br><span id="cEmail"></span></p>
-     <p style="margin-top:14px"><strong style="color:var(--ink)">Telephone</strong><br><span id="cPhone"></span></p>
+<main id="siteMain">
+  <section id="home" class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Official Government Portal</div>
+      <h1 id="heroTitle">Welcome to the Ostotch Government</h1>
+      <p class="lead" id="heroText"></p>
+      <div class="cta">
+        <a class="hbtn primary" href="#government">Discover the Government</a>
+        <a class="hbtn outline" href="#news">Latest Announcements</a>
+      </div>
     </div>
-   </div>
-   <h3 style="margin-top:48px;margin-bottom:12px;font-size:24px">Frequently asked questions</h3>
-   <details><summary>How can I obtain a copy of a published law?</summary><p>Find the text under Legislation and use the download link, or contact the civil registry office.</p></details>
-   <details><summary>When are the ONH 2027 results published?</summary><p>Results are published on this site as soon as the jury has finalised its decisions.</p></details>
-   <details><summary>Who can I contact about a public service?</summary><p>Use the form above or visit the page of the responsible institution.</p></details>
-  </div>
- </section>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><h2>About Ostotch Government</h2></div>
+      <p style="max-width:780px;font-size:18px;margin:0">Ostotch Government serves the residents of a fictional community through its elected council, its public institutions and transparent public services.</p>
+    </div>
+  </section>
+
+  <section id="news" class="block alt">
+    <div class="wrap">
+      <div class="section-head"><h2>Announcements &amp; News</h2></div>
+      <div class="grid" id="newsList"></div>
+    </div>
+  </section>
+
+  <section id="government" class="block">
+    <div class="wrap">
+      <div class="section-head"><h2>Government</h2></div>
+      <div class="grid" id="govList"></div>
+    </div>
+  </section>
+
+  <section id="institutions" class="block alt">
+    <div class="wrap">
+      <div class="section-head"><h2>Government Institutions</h2></div>
+      <div class="grid" id="instList"></div>
+    </div>
+  </section>
+
+  <section id="legislation" class="block">
+    <div class="wrap">
+      <div class="section-head"><h2>Legislation</h2></div>
+      <div class="grid" id="lawList"></div>
+    </div>
+  </section>
+
+  <section id="publications" class="block alt">
+    <div class="wrap">
+      <div class="section-head"><h2>Publications</h2></div>
+      <div class="grid" id="pubList"></div>
+    </div>
+  </section>
+
+  <section id="onh" class="onh">
+    <div class="wrap">
+      <div class="eyebrow">ONH 2027 · First Edition</div>
+      <h2>Ostotch National Honors</h2>
+      <p>The Ostotch National Honors celebrate people and organisations who strengthen the community.</p>
+      <div class="grid" id="onhCats" style="margin-top:28px"></div>
+      <div style="margin-top:36px">
+        <h3 style="color:#fff;font-size:24px;margin-bottom:12px">Winners</h3>
+        <div id="onhWinners"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="block">
+    <div class="wrap">
+      <div class="section-head"><h2>Contact</h2></div>
+      <div class="split">
+        <form class="contact" id="contactForm" novalidate>
+          <div><label for="name">Full name</label><input id="name" type="text" /></div>
+          <div><label for="email">Email address</label><input id="email" type="email" /></div>
+          <div><label for="message">Message</label><textarea id="message"></textarea></div>
+          <button class="submit" type="button" id="contactSend">Send message</button>
+          <div class="thanks" id="thanks" role="status" hidden>Thank you. Your message has been received.</div>
+        </form>
+        <div class="card">
+          <h3>Official contact information</h3>
+          <p style="margin-top:14px"><strong style="color:var(--ink)">Address</strong><br /><span id="cAddress"></span></p>
+          <p style="margin-top:14px"><strong style="color:var(--ink)">Email</strong><br /><span id="cEmail"></span></p>
+          <p style="margin-top:14px"><strong style="color:var(--ink)">Telephone</strong><br /><span id="cPhone"></span></p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:48px;margin-bottom:12px;font-size:24px">Frequently asked questions</h3>
+      <details><summary>How can I obtain a copy of a published law?</summary><p>Find the text under Legislation and use the download link, or contact the civil registry office.</p></details>
+      <details><summary>When are the ONH 2027 results published?</summary><p>Results are published on this site as soon as the jury has finalised its decisions.</p></details>
+      <details><summary>Who can I contact about a public service?</summary><p>Use the form above or visit the page of the responsible institution.</p></details>
+    </div>
+  </section>
 </main>
 
+<main id="detailPage" class="detail" hidden></main>
+
 <footer>
- <div class="wrap">
-  <div class="cols">
-   <div><h4>Ostotch Government</h4><p style="margin:0">Official Government Portal of a fictional community.</p></div>
-   <div><h4>Quick links</h4><a href="#government">Government</a><a href="#institutions">Institutions</a><a href="#news">News &amp; Press</a><a href="#legislation">Legislation</a><a href="#publications">Publications</a><a href="#onh">ONH 2027</a><a href="#contact">Contact</a></div>
-   <div><h4>Contact</h4><p style="margin:0" id="fAddress"></p><p style="margin:6px 0 0" id="fEmail"></p></div>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Ostotch Government</h4>
+        <p style="margin:0">Official Government Portal of a fictional community.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <a href="#government">Government</a>
+        <a href="#institutions">Institutions</a>
+        <a href="#news">News &amp; Press</a>
+        <a href="#legislation">Legislation</a>
+        <a href="#publications">Publications</a>
+        <a href="#onh">ONH 2027</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p style="margin:0" id="fAddress"></p>
+        <p style="margin:6px 0 0" id="fEmail"></p>
+      </div>
+    </div>
+    <div class="fine">© 2026 Ostotch Government. A fictional community project for demonstration purposes.</div>
   </div>
-  <div class="fine">© 2026 Ostotch Government. A fictional community project for demonstration purposes.</div>
- </div>
 </footer>
 
+<!-- Admin login -->
 <div class="modal" id="loginModal" hidden>
- <div class="box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-  <div class="eyebrow" style="margin-bottom:10px">Administration</div>
-  <h2 id="loginTitle">Sign in</h2>
-  <form id="loginForm" novalidate>
-   <div class="field"><label for="loginUser">Email</label><input id="loginUser" type="email" autocomplete="email" required></div>
-   <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
-   <p class="err" id="loginErr"></p>
-   <div class="actions"><button class="btn primary" type="button" id="loginBtn">Sign in</button><button class="btn" type="button" id="loginCancel">Cancel</button></div>
-  </form>
- </div>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="eyebrow" style="margin-bottom:10px">Administration</div>
+    <h2 id="loginTitle">Sign in</h2>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="loginUser">Email</label><input id="loginUser" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required /></div>
+      <p class="err" id="loginErr"></p>
+      <div class="actions">
+        <button class="btn primary" type="button" id="loginBtn">Sign in</button>
+        <button class="btn" type="button" id="loginCancel">Cancel</button>
+      </div>
+    </form>
+  </div>
 </div>
 
+<!-- Admin dashboard -->
 <div class="admin" id="admin" hidden>
- <aside>
-  <div class="head"><span>Administration</span><strong>Ostotch Government</strong></div>
-  <nav id="adminNav" aria-label="Admin sections"></nav>
- </aside>
- <main id="adminMain"></main>
+  <aside>
+    <div class="head"><span>Administration</span><strong>Ostotch Government</strong></div>
+    <nav id="adminNav" aria-label="Admin sections"></nav>
+  </aside>
+  <main id="adminMain"></main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (() => {
- const SUPABASE_URL='https://knpwlbiphsikklzaqrth.supabase.co';
- const SUPABASE_KEY='sb_publishable_nXPv1_FG3E5sVlq3f-lDjA_PeuUTVrl';
- const MAX_FILE=2*1024*1024;
- const HOME_TITLE='Ostotch Government | Official Government Portal';
+  const SUPABASE_URL = 'https://knpwlbiphsikklzaqrth.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_nXPv1_FG3E5sVlq3f-lDjA_PeuUTVrl';
+  const MAX_FILE = 2 * 1024 * 1024;
 
- const memStore={};
- const safeStorage={
-  getItem:k=>{try{return localStorage.getItem(k)}catch(e){return k in memStore?memStore[k]:null}},
-  setItem:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){memStore[k]=v}},
-  removeItem:k=>{try{localStorage.removeItem(k)}catch(e){delete memStore[k]}}
- };
-
- let sb=null;
- try{
-  if(window.supabase) sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:safeStorage,persistSession:true,autoRefreshToken:true}});
- }catch(e){console.error('Could not create Supabase client:',e)}
-
- const TYPE={announcement:'Announcement',news:'News',press:'Press release'};
- const LAW={law:'Law',regulation:'Regulation',decision:'Decision'};
- const PUBK={report:'Report',notice:'Public notice',document:'Document'};
-
- const COLS={
-  posts:{label:'News & announcements',fields:[
-   {k:'type',label:'Type',type:'select',options:Object.entries(TYPE)},
-   {k:'date',label:'Date',type:'date',req:true},
-   {k:'title',label:'Title',type:'text',req:true},
-   {k:'body',label:'Text',type:'textarea'},
-   {k:'urgent',label:'Show in the site banner',type:'checkbox'}
-  ]},
-  laws:{label:'Legislation',fields:[
-   {k:'kind',label:'Type',type:'select',options:Object.entries(LAW)},
-   {k:'number',label:'Reference number',type:'text'},
-   {k:'date',label:'Date',type:'date',req:true},
-   {k:'title',label:'Title',type:'text',req:true},
-   {k:'summary',label:'Summary',type:'textarea'},
-   {k:'file',label:'Attached document (optional, max 2 MB)',type:'file'}
-  ]},
-  publications:{label:'Publications',fields:[
-   {k:'kind',label:'Type',type:'select',options:Object.entries(PUBK)},
-   {k:'date',label:'Date',type:'date',req:true},
-   {k:'title',label:'Title',type:'text',req:true},
-   {k:'summary',label:'Summary',type:'textarea'},
-   {k:'file',label:'Attached document (optional, max 2 MB)',type:'file'}
-  ]},
-  members:{label:'Government members',fields:[
-   {k:'name',label:'Full name',type:'text',req:true},
-   {k:'role',label:'Role / position',type:'text',req:true},
-   {k:'order',label:'Display order (1 = first)',type:'number'},
-   {k:'bio',label:'Short biography',type:'textarea'}
-  ]},
-  institutions:{label:'Institutions',fields:[
-   {k:'name',label:'Name',type:'text',req:true},
-   {k:'summary',label:'Summary',type:'textarea'},
-   {k:'mission',label:'Mission',type:'textarea'},
-   {k:'head',label:'Head of institution',type:'text'}
-  ]},
-  onhCats:{label:'ONH categories',fields:[
-   {k:'name',label:'Name',type:'text',req:true},
-   {k:'description',label:'Description',type:'textarea'}
-  ]},
-  onhPeople:{label:'ONH participants',fields:[
-   {k:'name',label:'Participant name',type:'text',req:true},
-   {k:'categoryId',label:'Category',type:'select',options:'cats'},
-   {k:'status',label:'Status',type:'select',options:[['qualified','Qualified'],['winner','Winner']]}
-  ]}
- };
-
- const SEED=()=>({
-  members:[
-   {id:'m1',published:true,order:1,name:'Layla Benali',role:'Mayor of Ostotch',bio:''},
-   {id:'m2',published:true,order:2,name:'Omar Tazi',role:'President of the Community Council',bio:''},
-   {id:'m3',published:true,order:3,name:'Nadia Chraibi',role:'Secretary-General',bio:''}
-  ],
-  institutions:[
-   {id:'i1',published:true,name:'Civil Registry Office',summary:'Issues civil certificates and maintains residence records.',mission:'',head:''},
-   {id:'i2',published:true,name:'Department of Urban Works',summary:'Responsible for roads, public lighting, parks and drainage.',mission:'',head:''},
-   {id:'i3',published:true,name:'Public Health Service',summary:'Coordinates vaccination campaigns and community health information.',mission:'',head:''},
-   {id:'i4',published:true,name:'Education and Culture Office',summary:'Supports schools, libraries and cultural programmes.',mission:'',head:''}
-  ],
-  onhCats:[
-   {id:'c1',published:true,name:'Civic Engagement',description:'Recognises volunteers and groups who serve their neighbourhood.'},
-   {id:'c2',published:true,name:'Public Innovation',description:'Honours improvements to public services and digital access.'},
-   {id:'c3',published:true,name:'Culture and Heritage',description:'Celebrates arts, local heritage and community education.'},
-   {id:'c4',published:true,name:'Community Health',description:'Acknowledges initiatives that improve wellbeing across the community.'}
-  ]
- });
-
- const SETTINGS_DEFAULT=()=>({
-  heroTitle:'Welcome to the Ostotch Government',
-  heroText:'Official information, government announcements and institutional publications.',
-  heroImage:'',bannerOn:false,bannerText:'',onhResults:false,
-  email:'contact@ostotch.example',phone:'+00 000 000 000',
-  address:'Civic Center, Avenue of the Republic, Ostotch',seeded:false
- });
-
- const EMPTY=()=>({
-  posts:[],laws:[],publications:[],members:[],institutions:[],
-  onhCats:[],onhPeople:[],messages:[],settings:SETTINGS_DEFAULT()
- });
-
- let state=EMPTY(),adminOk=false,adminTab='overview',editing=null;
- const $=s=>document.querySelector(s);
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const empty=msg=>`<p class="empty">${esc(msg)}</p>`;
- const uid=p=>`${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}`;
- const today=()=>new Date().toISOString().slice(0,10);
- const fmtDate=iso=>iso?new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
- const byDate=arr=>[...arr].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- const pub=arr=>arr.filter(x=>x.published);
- const readFile=file=>new Promise((resolve,reject)=>{
-  const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);
- });
- const siteUrl=(id='')=>{
-  const base=location.href.split('#')[0];
-  return id?base+'#article='+encodeURIComponent(id):base+'#news';
- };
- const attach=f=>f&&f.data?`<a class="dl" href="${f.data}" download="${esc(f.name)}">Download ${esc(f.name)}</a>`:'';
-
- const check=res=>{if(res.error)throw res.error;return res.data};
- const describe=e=>{
-  if(!e)return'unknown error';
-  if(typeof e==='string')return e;
-  if(e.message)return[e.message,e.code,e.details,e.hint].filter(Boolean).join(' | ');
-  try{return JSON.stringify(e)}catch(x){return String(e)}
- };
- async function attempt(fn){
-  try{await fn();return true}
-  catch(e){console.error(e);alert(`Something went wrong: ${describe(e)}`);return false}
- }
- const toRow=(collection,obj)=>{
-  const{id,published,...data}=obj;
-  return{id,collection,published:Boolean(published),data};
- };
- const fromRow=r=>({...r.data||{},id:r.id,published:r.published});
-
- async function refreshAuth(){
-  adminOk=false;
-  const{data}=await sb.auth.getSession();
-  if(!data.session)return;
-  const{data:ok,error}=await sb.rpc('is_admin');
-  adminOk=!error&&ok===true;
- }
- async function loadAll(){
-  const rows=check(await sb.from('items').select('id, collection, published, data'));
-  const next=EMPTY();
-  for(const r of rows)if(next[r.collection])next[r.collection].push(fromRow(r));
-  const st=check(await sb.from('site_settings').select('data').eq('id',1).maybeSingle());
-  next.settings={...SETTINGS_DEFAULT(),...((st&&st.data)||{})};
-  if(adminOk){
-   const msgs=check(await sb.from('messages').select('id, name, email, message, created_at').order('created_at',{ascending:false}));
-   next.messages=msgs.map(m=>({id:m.id,name:m.name,email:m.email,message:m.message,date:m.created_at}));
-  }
-  state=next;
- }
- async function ensureSeeded(){
-  if(!adminOk||state.settings.seeded)return;
-  const seed=SEED(),rows=[];
-  for(const key of Object.keys(seed))for(const it of seed[key])rows.push(toRow(key,it));
-  check(await sb.from('items').upsert(rows));
-  check(await sb.from('site_settings').update({data:{...state.settings,seeded:true}}).eq('id',1));
- }
- const writeItem=async(collection,obj)=>check(await sb.from('items').upsert(toRow(collection,obj)));
- async function reload(){
-  try{await loadAll()}catch(e){console.error(e);alert(`Could not load content: ${describe(e)}`);return}
-  renderPublic();
-  if(!$('#admin').hidden)renderAdmin();
- }
-
- /* Public website */
- function renderPublic(){
-  const s=state.settings;
-  $('#home').style.setProperty('--hero-photo',s.heroImage?`url("${s.heroImage}")`:'none');
-  $('#heroTitle').textContent=s.heroTitle;
-  $('#heroText').textContent=s.heroText;
-  $('#banner').hidden=!(s.bannerOn&&s.bannerText);
-  $('#bannerText').textContent=s.bannerText;
-
-  const news=byDate(pub(state.posts));
-  $('#newsList').innerHTML=news.length?news.map(p=>`
-   <div class="card">
-    <div class="meta">${fmtDate(p.date)} · <span class="tag ${p.type==='press'?'red':''}">${esc(TYPE[p.type]||'')}</span></div>
-    <h3>${esc(p.title)}</h3>
-    ${p.body?`<p class="pre">${esc(p.body.length>180?p.body.slice(0,180)+'…':p.body)}</p>`:''}
-    <a class="article-read" href="${esc(siteUrl(p.id))}">Read full article →</a>
-   </div>`).join(''):empty('No announcements have been published yet.');
-
-  const members=pub(state.members).sort((a,b)=>(a.order||0)-(b.order||0));
-  $('#govList').innerHTML=members.length?members.map(m=>`
-   <div class="card"><div class="meta">${esc(m.role)}</div><h3>${esc(m.name)}</h3>${m.bio?`<p>${esc(m.bio)}</p>`:''}</div>`).join(''):empty('No government members have been listed yet.');
-
-  const inst=pub(state.institutions);
-  $('#instList').innerHTML=inst.length?inst.map(i=>`
-   <div class="card"><h3>${esc(i.name)}</h3><p>${esc(i.summary)}</p>${i.head?`<p style="margin-top:10px"><strong>${esc(i.head)}</strong></p>`:''}</div>`).join(''):empty('No institutions listed.');
-
-  const laws=byDate(pub(state.laws));
-  $('#lawList').innerHTML=laws.length?laws.map(l=>`
-   <div class="item"><span class="tag">${esc(LAW[l.kind]||'')}</span><h3>${esc(l.title)}</h3>
-   <p>${l.number?`${esc(l.number)} · `:''}${fmtDate(l.date)}</p>
-   ${l.summary?`<p class="pre">${esc(l.summary)}</p>`:''}${attach(l.file)}</div>`).join(''):empty('No legislation has been published yet.');
-
-  const pubs=byDate(pub(state.publications));
-  $('#pubList').innerHTML=pubs.length?pubs.map(p=>`
-   <div class="item"><span class="tag">${esc(PUBK[p.kind]||'')}</span><h3>${esc(p.title)}</h3>
-   <p>${fmtDate(p.date)}</p>${p.summary?`<p class="pre">${esc(p.summary)}</p>`:''}${attach(p.file)}</div>`).join(''):empty('No publications have been published yet.');
-
-  const people=pub(state.onhPeople);
-  $('#onhCats').innerHTML=pub(state.onhCats).map(c=>{
-   const list=people.filter(p=>p.categoryId===c.id);
-   return`<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p>
-   ${list.length?`<ul class="people">${list.map(p=>`<li>${esc(p.name)}${p.status==='winner'?' <span class="tag red">Winner</span>':''}</li>`).join('')}</ul>`:''}</div>`;
-  }).join('');
-  const winners=people.filter(p=>p.status==='winner');
-  $('#onhWinners').innerHTML=s.onhResults&&winners.length?
-   `<div class="grid">${winners.map(w=>`<div class="card"><h3>${esc(w.name)}</h3></div>`).join('')}</div>`:
-   `<p style="color:rgba(255,255,255,.85);margin:0">Winners will be announced here once the jury has completed its deliberations.</p>`;
-
-  $('#cAddress').textContent=s.address;
-  $('#cEmail').textContent=s.email;
-  $('#cPhone').textContent=s.phone;
-  $('#fAddress').textContent=s.address;
-  $('#fEmail').textContent=s.email;
-
-  // Re-check the URL after database content has loaded.
-  renderArticleRoute();
- }
-
- /* Article routing */
- function renderArticleRoute(){
-  const page=$('#articlePage');
-  const content=$('#articleContent');
-  const match=location.hash.match(/^#article=(.+)$/);
-
-  if(!match){
-   document.body.classList.remove('article-mode');
-   page.hidden=true;
-   document.title=HOME_TITLE;
-   return;
-  }
-
-  let id='';
-  try{id=decodeURIComponent(match[1])}catch(e){id=''}
-
-  const article=pub(state.posts).find(post=>String(post.id)===id);
-  document.body.classList.add('article-mode');
-  page.hidden=false;
-
-  if(!article){
-   document.title='Article not found | Ostotch Government';
-   content.innerHTML=`
-    <a class="article-back" href="#news">← Back to announcements</a>
-    <h1 class="article-title">Article not found</h1>
-    <p class="article-body">This article may have been removed, unpublished, or the link may be incorrect.</p>`;
-   return;
-  }
-
-  document.title=`${article.title} | Ostotch Government`;
-  content.innerHTML=`
-   <a class="article-back" href="#news">← Back to announcements</a>
-   <div class="meta">${fmtDate(article.date)} ·
-    <span class="tag ${article.type==='press'?'red':''}">${esc(TYPE[article.type]||'')}</span>
-   </div>
-   <h1 class="article-title">${esc(article.title)}</h1>
-   <div class="article-body pre">${esc(article.body||'No additional content.')}</div>`;
-
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- window.addEventListener('hashchange',renderArticleRoute);
-
- /* Admin */
- const TABS=[
-  ['overview','Overview'],['posts','News & announcements'],['laws','Legislation'],
-  ['publications','Publications'],['members','Government members'],
-  ['institutions','Institutions'],['onhCats','ONH categories'],
-  ['onhPeople','ONH participants'],['settings','Website settings'],
-  ['messages','Contact messages']
- ];
-
- function blank(key){
-  const o={id:'',published:true};
-  for(const f of COLS[key].fields){
-   if(f.type==='checkbox')o[f.k]=false;
-   else if(f.type==='date')o[f.k]=today();
-   else if(f.type==='number')o[f.k]=0;
-   else if(f.type==='select')o[f.k]=f.options==='cats'?(state.onhCats[0]?.id||''):f.options[0][0];
-   else o[f.k]='';
-  }
-  return o;
- }
- function subtitle(key,it){
-  if(key==='posts')return`${fmtDate(it.date)} · ${TYPE[it.type]||''}`;
-  if(key==='laws')return`${it.number||''} ${fmtDate(it.date)}`.trim();
-  if(key==='publications')return`${PUBK[it.kind]||''} · ${fmtDate(it.date)}`;
-  if(key==='members')return it.role;
-  if(key==='institutions')return it.head||it.summary||'';
-  if(key==='onhPeople')return`${state.onhCats.find(c=>c.id===it.categoryId)?.name||'—'} · ${it.status}`;
-  return'';
- }
-
- function renderList(key){
-  const cfg=COLS[key];
-  const rows=['posts','laws','publications'].includes(key)?byDate(state[key]):state[key];
-  const head=`<div class="toolbar"><h2>${cfg.label}</h2><button class="btn primary" type="button" data-act="new" data-col="${key}">+ Add new</button></div>`;
-  if(!rows.length)return head+`<p class="empty">Nothing here yet. Use “Add new” to create one.</p>`;
-  return head+`<table class="tbl"><thead><tr><th>Title</th><th>Details</th><th>Status</th><th></th></tr></thead><tbody>`+
-   rows.map(it=>{
-    const title=it[cfg.fields.find(f=>f.k==='title'||f.k==='name')?.k||'name'];
-    return`<tr>
-     <td><strong>${esc(title)}</strong></td>
-     <td>${esc(subtitle(key,it))}</td>
-     <td><span class="badge ${it.published?'on':'off'}">${it.published?'Published':'Hidden'}</span></td>
-     <td><div class="actions">
-      <button class="btn small" type="button" data-act="pub" data-col="${key}" data-id="${esc(it.id)}">${it.published?'Hide':'Publish'}</button>
-      ${key==='posts'&&it.published?`<a class="btn small" href="${esc(siteUrl(it.id))}" target="_blank" rel="noopener">View</a>`:''}
-      <button class="btn small" type="button" data-act="edit" data-col="${key}" data-id="${esc(it.id)}">Edit</button>
-      <button class="btn small danger" type="button" data-act="del" data-col="${key}" data-id="${esc(it.id)}">Delete</button>
-     </div></td>
-    </tr>`;
-   }).join('')+`</tbody></table>`;
- }
-
- function fieldHtml(f,v){
-  const id=`f_${f.k}`,req=f.req?'required':'';
-  if(f.type==='textarea')return`<div class="field"><label for="${id}">${esc(f.label)}</label><textarea id="${id}" name="${f.k}">${esc(v)}</textarea></div>`;
-  if(f.type==='checkbox')return`<label class="check"><input type="checkbox" id="${id}" name="${f.k}" ${v?'checked':''}> ${esc(f.label)}</label>`;
-  if(f.type==='select'){
-   const opts=f.options==='cats'?state.onhCats.map(c=>[c.id,c.name]):f.options;
-   return`<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" name="${f.k}">${opts.map(([val,lab])=>`<option value="${esc(val)}" ${String(v)===String(val)?'selected':''}>${esc(lab)}</option>`).join('')}</select></div>`;
-  }
-  if(f.type==='file')return`<div class="field"><label for="${id}">${esc(f.label)}</label>${v&&v.name?`<p class="hint">Current file: ${esc(v.name)} (choose a new file only to replace it)</p>`:''}<input type="file" id="${id}" name="${f.k}" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg"></div>`;
-  return`<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${f.k}" type="${f.type}" value="${esc(v)}" ${req}></div>`;
- }
-
- function renderEditor(){
-  const{key,item}=editing,cfg=COLS[key];
-  const vals=item?{...blank(key),...item}:blank(key);
-  return`<div class="toolbar"><h2>${item?'Edit':'Add new'} · ${cfg.label}</h2><button class="btn" type="button" data-act="cancel">Cancel</button></div>
-   <form class="panel" id="adminForm" data-form="col" data-col="${key}" novalidate>
-    <input type="hidden" name="__id" value="${esc(item?item.id:'')}">
-    ${cfg.fields.map(f=>fieldHtml(f,vals[f.k])).join('')}
-    <label class="check"><input type="checkbox" name="published" ${vals.published?'checked':''}> Published (visible on the website)</label>
-    <div class="actions"><button class="btn primary" type="button" data-act="save">Save</button><button class="btn" type="button" data-act="cancel">Cancel</button></div>
-   </form>`;
- }
-
- function renderSettings(){
-  const s=state.settings,isUrl=s.heroImage&&!s.heroImage.startsWith('data:');
-  return`<div class="toolbar"><h2>Website settings</h2></div>
-   <form class="panel" data-form="settings">
-    <div class="field"><label for="s_heroTitle">Homepage title</label><input id="s_heroTitle" name="heroTitle" value="${esc(s.heroTitle)}"></div>
-    <div class="field"><label for="s_heroText">Homepage text</label><textarea id="s_heroText" name="heroText">${esc(s.heroText)}</textarea></div>
-    <div class="field">
-     <label for="s_heroImageFile">Homepage background photo</label>
-     <p class="hint">${s.heroImage?'A background photo is set.':'No background photo is set yet.'} Upload an image (max 2 MB), or paste an image web address below.</p>
-     <input type="file" id="s_heroImageFile" name="heroImageFile" accept="image/*">
-     <input id="s_heroImageUrl" name="heroImageUrl" placeholder="https://… (optional)" value="${isUrl?esc(s.heroImage):''}">
-     <label class="check"><input type="checkbox" name="clearImage"> Remove the background photo</label>
-    </div>
-    <label class="check"><input type="checkbox" name="bannerOn" ${s.bannerOn?'checked':''}> Show the announcement banner</label>
-    <div class="field"><label for="s_bannerText">Banner text</label><input id="s_bannerText" name="bannerText" value="${esc(s.bannerText)}"></div>
-    <label class="check"><input type="checkbox" name="onhResults" ${s.onhResults?'checked':''}> Publish ONH 2027 winners on the website</label>
-    <div class="field"><label for="s_email">Contact email</label><input id="s_email" name="email" type="email" value="${esc(s.email)}"></div>
-    <div class="field"><label for="s_phone">Contact telephone</label><input id="s_phone" name="phone" value="${esc(s.phone)}"></div>
-    <div class="field"><label for="s_address">Office address</label><textarea id="s_address" name="address">${esc(s.address)}</textarea></div>
-    <div class="actions"><button class="btn primary" type="button" data-act="saveSettings">Save settings</button><span id="settingsSaved" style="color:var(--forest);font-size:14px"></span></div>
-   </form>`;
- }
-
- function renderMessages(){
-  const msgs=state.messages,head=`<div class="toolbar"><h2>Contact messages</h2></div>`;
-  if(!msgs.length)return head+`<p class="empty">No messages received yet.</p>`;
-  return head+msgs.map(m=>`<div class="panel" style="margin-bottom:14px">
-   <div class="meta">${esc(new Date(m.date).toLocaleString('en-GB'))} · ${esc(m.name)} · <a href="mailto:${esc(m.email)}">${esc(m.email)}</a></div>
-   <p class="pre" style="margin:0">${esc(m.message)}</p>
-   <div class="actions"><button class="btn small danger" type="button" data-act="delmsg" data-id="${esc(m.id)}">Delete message</button></div>
-  </div>`).join('');
- }
-
- function renderOverview(){
-  const counts=[
-   ['News & announcements',state.posts],['Legislation',state.laws],
-   ['Publications',state.publications],['Government members',state.members],
-   ['Institutions',state.institutions],['ONH participants',state.onhPeople],
-   ['Contact messages',state.messages]
-  ];
-  return`<div class="toolbar"><h2>Overview</h2></div>
-   <div class="stats">${counts.map(([l,arr])=>`<div class="stat"><b>${arr.filter(x=>x.published!==false).length}</b><span>${l} (${arr.length} total)</span></div>`).join('')}</div>
-   <div class="admin-note">Changes are saved to the Supabase database and are visible to every visitor once published.</div>
-   <div class="actions"><button class="btn" type="button" data-act="close">View the public website</button><button class="btn danger" type="button" data-act="reset">Delete all content and reset settings</button></div>`;
- }
-
- function renderAdmin(){
-  $('#adminNav').innerHTML=TABS.map(([k,l])=>`<button type="button" data-tab="${k}" class="${k===adminTab?'active':''}">${l}</button>`).join('')+`<button type="button" class="logout" data-act="logout">Sign out</button>`;
-  const main=$('#adminMain');
-  if(editing){main.innerHTML=renderEditor();return}
-  if(adminTab==='overview')main.innerHTML=renderOverview();
-  else if(adminTab==='settings')main.innerHTML=renderSettings();
-  else if(adminTab==='messages')main.innerHTML=renderMessages();
-  else main.innerHTML=renderList(adminTab);
- }
-
- async function saveCol(form){
-  const key=form.dataset.col,cfg=COLS[key];
-  const win=key==='posts'?window.open('about:blank','_blank'):null;
-  const id=form.elements.namedItem('__id').value;
-  const existing=id?state[key].find(x=>x.id===id):null;
-  const obj={id:id||uid(key)};
-  for(const f of cfg.fields){
-   const el=form.elements.namedItem(f.k);
-   if(f.type==='checkbox')obj[f.k]=el.checked;
-   else if(f.type==='number')obj[f.k]=Number(el.value)||0;
-   else if(f.type==='file'){
-    const file=el.files[0];
-    if(file){
-     if(file.size>MAX_FILE){alert('Files must be 2 MB or smaller.');if(win)win.close();return}
-     obj[f.k]={name:file.name,data:await readFile(file)};
-    }else obj[f.k]=existing?existing[f.k]:null;
-   }else obj[f.k]=el.value.trim();
-  }
-  obj.published=form.elements.namedItem('published').checked;
-  if(!(await attempt(()=>writeItem(key,obj)))){
-   if(win)win.close();
-   return;
-  }
-  editing=null;
-  await reload();
-  if(win)win.location.href=obj.published?siteUrl(obj.id):siteUrl();
- }
-
- async function saveSettings(form){
-  const f=form.elements;
-  const s={
-   ...state.settings,
-   heroTitle:f.namedItem('heroTitle').value.trim(),
-   heroText:f.namedItem('heroText').value.trim(),
-   bannerOn:f.namedItem('bannerOn').checked,
-   bannerText:f.namedItem('bannerText').value.trim(),
-   onhResults:f.namedItem('onhResults').checked,
-   email:f.namedItem('email').value.trim(),
-   phone:f.namedItem('phone').value.trim(),
-   address:f.namedItem('address').value.trim()
+  // Session storage that falls back to memory when the browser blocks localStorage (sandboxed previews do).
+  const memStore = {};
+  const safeStorage = {
+    getItem: (k) => { try { return localStorage.getItem(k); } catch (e) { return k in memStore ? memStore[k] : null; } },
+    setItem: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; } },
+    removeItem: (k) => { try { localStorage.removeItem(k); } catch (e) { delete memStore[k]; } },
   };
-  const url=f.namedItem('heroImageUrl').value.trim();
-  if(url)s.heroImage=url;
-  const file=f.namedItem('heroImageFile').files[0];
-  if(file){
-   if(file.size>MAX_FILE){alert('Background photo must be 2 MB or smaller.');return}
-   s.heroImage=await readFile(file);
+
+  let sb = null;
+  try {
+    if (window.supabase) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { storage: safeStorage, persistSession: true, autoRefreshToken: true },
+      });
+    }
+  } catch (e) {
+    console.error('Could not create the Supabase client:', e);
   }
-  if(f.namedItem('clearImage').checked)s.heroImage='';
-  if(!(await attempt(async()=>check(await sb.from('site_settings').update({data:s}).eq('id',1))))return;
-  await reload();
-  const note=$('#settingsSaved');
-  if(note)note.textContent='Saved.';
- }
 
- function openAdmin(){adminTab='overview';editing=null;$('#admin').hidden=false;renderAdmin()}
- function closeAdmin(){$('#admin').hidden=true;editing=null}
+  const TYPE = { announcement: 'Announcement', news: 'News', press: 'Press release' };
+  const LAW = { law: 'Law', regulation: 'Regulation', decision: 'Decision' };
+  const PUBK = { report: 'Report', notice: 'Public notice', document: 'Document' };
 
- /* Events */
- $('#menuBtn').addEventListener('click',()=>{
-  const drawer=$('#drawer');
-  drawer.hidden=!drawer.hidden;
-  $('#menuBtn').setAttribute('aria-expanded',String(!drawer.hidden));
- });
- $('#drawer').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  $('#drawer').hidden=true;
-  $('#menuBtn').setAttribute('aria-expanded','false');
- }));
+  const COLS = {
+    posts: { label: 'News & announcements', fields: [
+      { k: 'type', label: 'Type', type: 'select', options: Object.entries(TYPE) },
+      { k: 'date', label: 'Date', type: 'date', req: true },
+      { k: 'title', label: 'Title', type: 'text', req: true },
+      { k: 'body', label: 'Text', type: 'textarea' },
+      { k: 'urgent', label: 'Show in the site banner', type: 'checkbox' },
+    ]},
+    laws: { label: 'Legislation', fields: [
+      { k: 'kind', label: 'Type', type: 'select', options: Object.entries(LAW) },
+      { k: 'number', label: 'Reference number', type: 'text' },
+      { k: 'date', label: 'Date', type: 'date', req: true },
+      { k: 'title', label: 'Title', type: 'text', req: true },
+      { k: 'summary', label: 'Summary', type: 'textarea' },
+      { k: 'file', label: 'Attached document (optional, max 2 MB)', type: 'file' },
+    ]},
+    publications: { label: 'Publications', fields: [
+      { k: 'kind', label: 'Type', type: 'select', options: Object.entries(PUBK) },
+      { k: 'date', label: 'Date', type: 'date', req: true },
+      { k: 'title', label: 'Title', type: 'text', req: true },
+      { k: 'summary', label: 'Summary', type: 'textarea' },
+      { k: 'file', label: 'Attached document (optional, max 2 MB)', type: 'file' },
+    ]},
+    members: { label: 'Government members', fields: [
+      { k: 'name', label: 'Full name', type: 'text', req: true },
+      { k: 'role', label: 'Role / position', type: 'text', req: true },
+      { k: 'order', label: 'Display order (1 = first)', type: 'number' },
+      { k: 'bio', label: 'Short biography', type: 'textarea' },
+    ]},
+    institutions: { label: 'Institutions', fields: [
+      { k: 'name', label: 'Name', type: 'text', req: true },
+      { k: 'summary', label: 'Summary', type: 'textarea' },
+      { k: 'mission', label: 'Mission', type: 'textarea' },
+      { k: 'head', label: 'Head of institution', type: 'text' },
+    ]},
+    onhCats: { label: 'ONH categories', fields: [
+      { k: 'name', label: 'Name', type: 'text', req: true },
+      { k: 'description', label: 'Description', type: 'textarea' },
+    ]},
+    onhPeople: { label: 'ONH participants', fields: [
+      { k: 'name', label: 'Participant name', type: 'text', req: true },
+      { k: 'categoryId', label: 'Category', type: 'select', options: 'cats' },
+      { k: 'status', label: 'Status', type: 'select', options: [['qualified', 'Qualified'], ['winner', 'Winner']] },
+    ]},
+  };
 
- document.querySelectorAll('.langs button').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
- }));
+  // Starting content, added to the database the first time an administrator signs in.
+  const SEED = () => ({
+    members: [
+      { id: 'm1', published: true, order: 1, name: 'Layla Benali', role: 'Mayor of Ostotch', bio: '' },
+      { id: 'm2', published: true, order: 2, name: 'Omar Tazi', role: 'President of the Community Council', bio: '' },
+      { id: 'm3', published: true, order: 3, name: 'Nadia Chraibi', role: 'Secretary-General', bio: '' },
+    ],
+    institutions: [
+      { id: 'i1', published: true, name: 'Civil Registry Office', summary: 'Issues civil certificates and maintains residence records.', mission: '', head: '' },
+      { id: 'i2', published: true, name: 'Department of Urban Works', summary: 'Responsible for roads, public lighting, parks and drainage.', mission: '', head: '' },
+      { id: 'i3', published: true, name: 'Public Health Service', summary: 'Coordinates vaccination campaigns and community health information.', mission: '', head: '' },
+      { id: 'i4', published: true, name: 'Education and Culture Office', summary: 'Supports schools, libraries and cultural programmes.', mission: '', head: '' },
+    ],
+    onhCats: [
+      { id: 'c1', published: true, name: 'Civic Engagement', description: 'Recognises volunteers and groups who serve their neighbourhood.' },
+      { id: 'c2', published: true, name: 'Public Innovation', description: 'Honours improvements to public services and digital access.' },
+      { id: 'c3', published: true, name: 'Culture and Heritage', description: 'Celebrates arts, local heritage and community education.' },
+      { id: 'c4', published: true, name: 'Community Health', description: 'Acknowledges initiatives that improve wellbeing across the community.' },
+    ],
+  });
 
- $('#adminBtn').addEventListener('click',()=>{
-  if(adminOk)openAdmin();
-  else{$('#loginModal').hidden=false;$('#loginUser').focus()}
- });
- $('#loginCancel').addEventListener('click',()=>{
-  $('#loginModal').hidden=true;
-  $('#loginErr').textContent='';
- });
+  const SETTINGS_DEFAULT = () => ({
+    heroTitle: 'Welcome to the Ostotch Government',
+    heroText: 'Official information, government announcements and institutional publications.',
+    heroImage: '',
+    bannerOn: false,
+    bannerText: '',
+    onhResults: false,
+    email: 'contact@ostotch.example',
+    phone: '+00 000 000 000',
+    address: 'Civic Center, Avenue of the Republic, Ostotch',
+    seeded: false,
+  });
 
- async function doLogin(){
-  const u=$('#loginUser').value.trim(),p=$('#loginPass').value,err=$('#loginErr');
-  if(!sb){err.textContent='The database library did not load. Check your connection and reload.';return}
-  err.textContent='Signing in…';
-  const{error}=await sb.auth.signInWithPassword({email:u,password:p});
-  if(error){console.error('Sign-in error:',error);err.textContent=`Sign-in failed: ${describe(error)}`;return}
-  await refreshAuth();
-  if(!adminOk){
-   await sb.auth.signOut();
-   err.textContent='Signed in, but this account is not in the admins table. Run the admins SQL for this email.';
-   return;
+  const EMPTY = () => ({
+    posts: [], laws: [], publications: [], members: [], institutions: [],
+    onhCats: [], onhPeople: [], messages: [], settings: SETTINGS_DEFAULT(),
+  });
+
+  let state = EMPTY();
+  let adminOk = false;
+  let adminTab = 'overview';
+  let editing = null; // { key, item }
+  let loaded = false; // true once the database has been read
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const empty = (msg) => `<p class="empty">${esc(msg)}</p>`;
+  const uid = (p) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const today = () => new Date().toISOString().slice(0, 10);
+  const fmtDate = (iso) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+  const byDate = (arr) => [...arr].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const pub = (arr) => arr.filter((x) => x.published);
+  const readFile = (file) => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+  const baseUrl = () => location.href.split('#')[0];
+  const pageUrl = (col, id) => `${baseUrl()}#/item/${col}/${encodeURIComponent(id)}`;
+  const attach = (f) => (f && f.data ? `<a class="dl" href="${esc(f.data)}" download="${esc(f.name)}">Download ${esc(f.name)}</a>` : '');
+
+  /* ---------- Database ---------- */
+  // Supabase returns { data, error }; turn errors into exceptions.
+  const check = (res) => { if (res.error) throw res.error; return res.data; };
+
+  // Readable text for any error shape (Supabase errors are plain objects, not Error instances).
+  const describe = (e) => {
+    if (!e) return 'unknown error';
+    if (typeof e === 'string') return e;
+    if (e.message) return [e.message, e.code, e.details, e.hint].filter(Boolean).join(' | ');
+    try { return JSON.stringify(e); } catch (x) { return String(e); }
+  };
+
+  async function attempt(fn) {
+    try { await fn(); return true; }
+    catch (e) {
+      console.error(e);
+      alert(`Something went wrong: ${describe(e)}`);
+      return false;
+    }
   }
-  err.textContent='';
-  $('#loginForm').reset();
-  $('#loginModal').hidden=true;
-  await attempt(ensureSeeded);
-  await reload();
-  openAdmin();
- }
- $('#loginBtn').addEventListener('click',doLogin);
- $('#loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 
- async function sendContact(form){
-  const name=$('#name').value.trim(),email=$('#email').value.trim(),message=$('#message').value.trim();
-  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!message){
-   alert('Please enter your name, a valid email address and a message.');
-   return;
-  }
-  const sent=await attempt(async()=>check(await sb.from('messages').insert({id:uid('msg'),name,email,message})));
-  if(!sent)return;
-  form.reset();
-  $('#thanks').hidden=false;
- }
- $('#contactSend').addEventListener('click',()=>sendContact($('#contactForm')));
+  const toRow = (collection, obj) => {
+    const { id, published, ...data } = obj;
+    return { id, collection, published: Boolean(published), data };
+  };
+  const fromRow = (r) => ({ ...(r.data || {}), id: r.id, published: r.published });
 
- document.addEventListener('submit',async e=>{
-  const kind=e.target.dataset&&e.target.dataset.form;
-  if(!kind)return;
-  e.preventDefault();
-  if(kind==='col')await saveCol(e.target);
-  else if(kind==='settings')await saveSettings(e.target);
- });
+  async function refreshAuth() {
+    adminOk = false;
+    const { data } = await sb.auth.getSession();
+    if (!data.session) return;
+    const { data: ok, error } = await sb.rpc('is_admin');
+    adminOk = !error && ok === true;
+  }
 
- document.addEventListener('click',async e=>{
-  const tab=e.target.closest('[data-tab]');
-  if(tab){adminTab=tab.dataset.tab;editing=null;renderAdmin();return}
-  const b=e.target.closest('[data-act]');
-  if(!b)return;
-  const{act,col,id}=b.dataset;
+  async function loadAll() {
+    const rows = check(await sb.from('items').select('id, collection, published, data'));
+    const next = EMPTY();
+    for (const r of rows) {
+      if (next[r.collection]) next[r.collection].push(fromRow(r));
+    }
+    const st = check(await sb.from('site_settings').select('data').eq('id', 1).maybeSingle());
+    next.settings = { ...SETTINGS_DEFAULT(), ...((st && st.data) || {}) };
+    if (adminOk) {
+      const msgs = check(await sb.from('messages').select('id, name, email, message, created_at').order('created_at', { ascending: false }));
+      next.messages = msgs.map((m) => ({ id: m.id, name: m.name, email: m.email, message: m.message, date: m.created_at }));
+    }
+    state = next;
+    loaded = true;
+  }
 
-  if(act==='new'){editing={key:col,item:null};renderAdmin()}
-  else if(act==='edit'){editing={key:col,item:state[col].find(x=>x.id===id)};renderAdmin()}
-  else if(act==='del'){
-   if(!confirm('Delete this item? This cannot be undone.'))return;
-   if(await attempt(async()=>check(await sb.from('items').delete().eq('id',id))))await reload();
+  async function ensureSeeded() {
+    if (!adminOk || state.settings.seeded) return;
+    const seed = SEED();
+    const rows = [];
+    for (const key of Object.keys(seed)) for (const it of seed[key]) rows.push(toRow(key, it));
+    check(await sb.from('items').upsert(rows));
+    check(await sb.from('site_settings').update({ data: { ...state.settings, seeded: true } }).eq('id', 1));
   }
-  else if(act==='pub'){
-   const it=state[col].find(x=>x.id===id);
-   if(await attempt(()=>writeItem(col,{...it,published:!it.published)))await reload();
-  }
-  else if(act==='cancel'){editing=null;renderAdmin()}
-  else if(act==='delmsg'){
-   if(!confirm('Delete this message?'))return;
-   if(await attempt(async()=>check(await sb.from('messages').delete().eq('id',id))))await reload();
-  }
-  else if(act==='reset'){
-   if(!confirm('Delete ALL content and messages, and reset the website settings?'))return;
-   const ok=await attempt(async()=>{
-    check(await sb.from('items').delete().neq('id',''));
-    check(await sb.from('messages').delete().neq('id',''));
-    check(await sb.from('site_settings').update({data:{}}).eq('id',1));
-   });
-   if(ok)await reload();
-  }
-  else if(act==='logout'){
-   if(sb)await sb.auth.signOut();
-   adminOk=false;closeAdmin();await reload();
-  }
-  else if(act==='save')await saveCol($('#adminForm'));
-  else if(act==='saveSettings')await saveSettings($('form[data-form="settings"]'));
-  else if(act==='close')closeAdmin();
- });
 
- async function init(){
-  renderPublic();
-  if(!sb){alert('The database library did not load. Check your internet connection and reload the page.');return}
-  try{
-   await refreshAuth();
-   await loadAll();
-   if(adminOk&&!state.settings.seeded){
-    await ensureSeeded();
-    await loadAll();
-   }
-  }catch(e){
-   console.error(e);
-   alert(`Could not load content from the database: ${describe(e)}`);
+  const writeItem = async (collection, obj) => check(await sb.from('items').upsert(toRow(collection, obj)));
+
+  async function reload() {
+    try { await loadAll(); } catch (e) { console.error(e); alert(`Could not load content: ${describe(e)}`); return; }
+    renderPublic();
+    if (!$('#admin').hidden) renderAdmin();
   }
-  renderPublic();
- }
- init();
+
+  /* ---------- Public site ---------- */
+  // A clickable card with a title and introduction. The View button appears on hover and opens the item page.
+  const card = (col, it, { kicker = '', title, intro = '' }) => `
+    <a class="pcard" href="#/item/${col}/${encodeURIComponent(it.id)}">
+      ${kicker ? `<span class="pk">${esc(kicker)}</span>` : ''}
+      <h3>${esc(title)}</h3>
+      ${intro ? `<p class="pintro">${esc(intro)}</p>` : ''}
+      <span class="pview"><span class="pview-btn">View</span></span>
+    </a>`;
+
+  function renderPublic() {
+    const s = state.settings;
+    $('#home').style.setProperty('--hero-photo', s.heroImage ? `url("${s.heroImage}")` : 'none');
+    $('#heroTitle').textContent = s.heroTitle;
+    $('#heroText').textContent = s.heroText;
+    $('#banner').hidden = !(s.bannerOn && s.bannerText);
+    $('#bannerText').textContent = s.bannerText;
+
+    const news = byDate(pub(state.posts));
+    $('#newsList').innerHTML = news.length
+      ? news.map((p) => card('posts', p, { kicker: `${fmtDate(p.date)} · ${TYPE[p.type] || ''}`, title: p.title, intro: p.body })).join('')
+      : empty('No announcements have been published yet.');
+
+    const members = pub(state.members).sort((a, b) => (a.order || 0) - (b.order || 0));
+    $('#govList').innerHTML = members.length
+      ? members.map((m) => card('members', m, { kicker: m.role, title: m.name, intro: m.bio })).join('')
+      : empty('No government members have been listed yet.');
+
+    const inst = pub(state.institutions);
+    $('#instList').innerHTML = inst.length
+      ? inst.map((i) => card('institutions', i, { kicker: i.head, title: i.name, intro: i.summary })).join('')
+      : empty('No institutions listed.');
+
+    const laws = byDate(pub(state.laws));
+    $('#lawList').innerHTML = laws.length
+      ? laws.map((l) => card('laws', l, { kicker: [LAW[l.kind], l.number].filter(Boolean).join(' · '), title: l.title, intro: l.summary })).join('')
+      : empty('No legislation has been published yet.');
+
+    const pubs = byDate(pub(state.publications));
+    $('#pubList').innerHTML = pubs.length
+      ? pubs.map((p) => card('publications', p, { kicker: `${PUBK[p.kind] || ''} · ${fmtDate(p.date)}`, title: p.title, intro: p.summary })).join('')
+      : empty('No publications have been published yet.');
+
+    const people = pub(state.onhPeople);
+    $('#onhCats').innerHTML = pub(state.onhCats).map((c) => {
+      const n = people.filter((p) => p.categoryId === c.id).length;
+      return card('onhCats', c, { kicker: `${n} ${n === 1 ? 'participant' : 'participants'}`, title: c.name, intro: c.description });
+    }).join('');
+    const winners = people.filter((p) => p.status === 'winner');
+    $('#onhWinners').innerHTML = s.onhResults && winners.length
+      ? `<div class="grid">${winners.map((w) => `<div class="card"><h3>${esc(w.name)}</h3></div>`).join('')}</div>`
+      : `<p style="color:rgba(255,255,255,.85);margin:0">Winners will be announced here once the jury has completed its deliberations.</p>`;
+
+    $('#cAddress').textContent = s.address;
+    $('#cEmail').textContent = s.email;
+    $('#cPhone').textContent = s.phone;
+    $('#fAddress').textContent = s.address;
+    $('#fEmail').textContent = s.email;
+    renderRoute();
+  }
+
+  /* ---------- Item pages: opened from a card's View button, or via #/item/<collection>/<id> ---------- */
+  const KIND_LABEL = {
+    posts: 'News & announcements', laws: 'Legislation', publications: 'Publication',
+    members: 'Government', institutions: 'Institution', onhCats: 'ONH category', onhPeople: 'ONH participant',
+  };
+
+  function detailHtml(col, id) {
+    const wrap = (inner) => `<div class="wrap"><a class="back" href="#home">← Back to the website</a>${inner}</div>`;
+    if (!loaded) return wrap('<p class="kicker">Loading…</p>');
+    const it = (state[col] || []).find((x) => x.id === id);
+    if (!it || (it.published === false && !adminOk)) {
+      return wrap('<p class="kicker">Not available</p><h1>This item could not be found</h1><div class="dbody"><p>It may have been removed, or it has not been published yet.</p></div>');
+    }
+    let title = it.title || it.name || '';
+    let meta = [];
+    let paras = [];
+    let extra = '';
+    if (col === 'posts') { meta = [fmtDate(it.date), TYPE[it.type]]; paras = [it.body]; }
+    else if (col === 'laws') { meta = [LAW[it.kind], it.number, fmtDate(it.date)]; paras = [it.summary]; extra = attach(it.file); }
+    else if (col === 'publications') { meta = [PUBK[it.kind], fmtDate(it.date)]; paras = [it.summary]; extra = attach(it.file); }
+    else if (col === 'members') { meta = [it.role]; paras = [it.bio]; }
+    else if (col === 'institutions') {
+      meta = it.head ? [it.head] : [];
+      paras = [it.summary];
+      extra = it.mission ? `<h3 class="dsub">Mission</h3><div class="dbody"><p>${esc(it.mission)}</p></div>` : '';
+    }
+    else if (col === 'onhCats') {
+      paras = [it.description];
+      const ppl = pub(state.onhPeople).filter((p) => p.categoryId === it.id);
+      extra = ppl.length
+        ? `<h3 class="dsub">Qualified participants</h3><ul class="people">${ppl.map((p) => `<li>${esc(p.name)}${p.status === 'winner' ? ' <span class="tag red">Winner</span>' : ''}</li>`).join('')}</ul>`
+        : '';
+    }
+    else if (col === 'onhPeople') { meta = [state.onhCats.find((c) => c.id === it.categoryId)?.name, it.status]; }
+    else return wrap('<h1>Not available</h1>');
+    const draft = it.published === false ? '<span class="tag red">Draft: visible to admins only</span>' : '';
+    return wrap(`
+      <p class="kicker">${esc(KIND_LABEL[col] || '')}</p>
+      <h1>${esc(title)}</h1>
+      <div class="dmeta">${draft}${meta.filter(Boolean).map((m) => `<span>${esc(m)}</span>`).join('')}</div>
+      <div class="dbody">${paras.filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+      ${extra}`);
+  }
+
+  function renderRoute(scrollToAnchor = false) {
+    const siteMain = $('#siteMain');
+    const detail = $('#detailPage');
+    const m = location.hash.match(/^#\/item\/([a-zA-Z]+)\/(.+)$/);
+    if (m) {
+      let id = m[2];
+      try { id = decodeURIComponent(m[2]); } catch (e) { /* keep raw value */ }
+      siteMain.hidden = true;
+      detail.hidden = false;
+      detail.innerHTML = detailHtml(m[1], id);
+      window.scrollTo(0, 0);
+      return;
+    }
+    detail.hidden = true;
+    siteMain.hidden = false;
+    if (scrollToAnchor && location.hash.length > 1) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  /* ---------- Admin ---------- */
+  const TABS = [
+    ['overview', 'Overview'],
+    ['posts', 'News & announcements'],
+    ['laws', 'Legislation'],
+    ['publications', 'Publications'],
+    ['members', 'Government members'],
+    ['institutions', 'Institutions'],
+    ['onhCats', 'ONH categories'],
+    ['onhPeople', 'ONH participants'],
+    ['settings', 'Website settings'],
+    ['messages', 'Contact messages'],
+  ];
+
+  function blank(key) {
+    const o = { id: '', published: true };
+    for (const f of COLS[key].fields) {
+      if (f.type === 'checkbox') o[f.k] = false;
+      else if (f.type === 'date') o[f.k] = today();
+      else if (f.type === 'number') o[f.k] = 0;
+      else if (f.type === 'select') o[f.k] = f.options === 'cats' ? (state.onhCats[0]?.id || '') : f.options[0][0];
+      else o[f.k] = '';
+    }
+    return o;
+  }
+
+  function subtitle(key, it) {
+    if (key === 'posts') return `${fmtDate(it.date)} · ${TYPE[it.type] || ''}`;
+    if (key === 'laws') return `${it.number || ''} ${fmtDate(it.date)}`.trim();
+    if (key === 'publications') return `${PUBK[it.kind] || ''} · ${fmtDate(it.date)}`;
+    if (key === 'members') return it.role;
+    if (key === 'institutions') return it.head || it.summary || '';
+    if (key === 'onhPeople') return `${state.onhCats.find((c) => c.id === it.categoryId)?.name || '—'} · ${it.status}`;
+    return '';
+  }
+
+  function renderList(key) {
+    const cfg = COLS[key];
+    const rows = key === 'posts' || key === 'laws' || key === 'publications' ? byDate(state[key]) : state[key];
+    const head = `<div class="toolbar"><h2>${cfg.label}</h2><button class="btn primary" type="button" data-act="new" data-col="${key}">+ Add new</button></div>`;
+    if (!rows.length) return head + `<p class="empty">Nothing here yet. Use “Add new” to create one.</p>`;
+    return head + `<table class="tbl"><thead><tr><th>Title</th><th>Details</th><th>Status</th><th></th></tr></thead><tbody>` +
+      rows.map((it) => {
+        const title = it[cfg.fields.find((f) => f.k === 'title' || f.k === 'name')?.k || 'name'];
+        return `<tr>
+          <td><strong>${esc(title)}</strong></td>
+          <td>${esc(subtitle(key, it))}</td>
+          <td><span class="badge ${it.published ? 'on' : 'off'}">${it.published ? 'Published' : 'Hidden'}</span></td>
+          <td><div class="actions">
+            <button class="btn small" type="button" data-act="pub" data-col="${key}" data-id="${esc(it.id)}">${it.published ? 'Hide' : 'Publish'}</button>
+            <a class="btn small" href="${esc(pageUrl(key, it.id))}" target="_blank" rel="noopener">View</a>
+            <button class="btn small" type="button" data-act="edit" data-col="${key}" data-id="${esc(it.id)}">Edit</button>
+            <button class="btn small danger" type="button" data-act="del" data-col="${key}" data-id="${esc(it.id)}">Delete</button>
+          </div></td></tr>`;
+      }).join('') + `</tbody></table>`;
+  }
+
+  function fieldHtml(f, v) {
+    const id = `f_${f.k}`;
+    const req = f.req ? 'required' : '';
+    if (f.type === 'textarea') return `<div class="field"><label for="${id}">${esc(f.label)}</label><textarea id="${id}" name="${f.k}">${esc(v)}</textarea></div>`;
+    if (f.type === 'checkbox') return `<label class="check"><input type="checkbox" id="${id}" name="${f.k}" ${v ? 'checked' : ''}> ${esc(f.label)}</label>`;
+    if (f.type === 'select') {
+      const opts = f.options === 'cats' ? state.onhCats.map((c) => [c.id, c.name]) : f.options;
+      return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" name="${f.k}">${opts.map(([val, lab]) => `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select></div>`;
+    }
+    if (f.type === 'file') return `<div class="field"><label for="${id}">${esc(f.label)}</label>${v && v.name ? `<p class="hint">Current file: ${esc(v.name)} (choose a new file only to replace it)</p>` : ''}<input type="file" id="${id}" name="${f.k}" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" /></div>`;
+    return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${f.k}" type="${f.type}" value="${esc(v)}" ${req} /></div>`;
+  }
+
+  function renderEditor() {
+    const { key, item } = editing;
+    const cfg = COLS[key];
+    const vals = item ? { ...blank(key), ...item } : blank(key);
+    return `<div class="toolbar"><h2>${item ? 'Edit' : 'Add new'} · ${cfg.label}</h2><button class="btn" type="button" data-act="cancel">Cancel</button></div>
+      <form class="panel" id="adminForm" data-form="col" data-col="${key}" novalidate>
+        <input type="hidden" name="__id" value="${esc(item ? item.id : '')}" />
+        ${cfg.fields.map((f) => fieldHtml(f, vals[f.k])).join('')}
+        <label class="check"><input type="checkbox" name="published" ${vals.published ? 'checked' : ''} /> Published (visible on the website)</label>
+        <div class="actions"><button class="btn primary" type="button" data-act="save">Save</button><button class="btn" type="button" data-act="cancel">Cancel</button></div>
+      </form>`;
+  }
+
+  function renderSettings() {
+    const s = state.settings;
+    const isUrl = s.heroImage && !s.heroImage.startsWith('data:');
+    return `<div class="toolbar"><h2>Website settings</h2></div>
+      <form class="panel" data-form="settings">
+        <div class="field"><label for="s_heroTitle">Homepage title</label><input id="s_heroTitle" name="heroTitle" value="${esc(s.heroTitle)}" /></div>
+        <div class="field"><label for="s_heroText">Homepage text</label><textarea id="s_heroText" name="heroText">${esc(s.heroText)}</textarea></div>
+        <div class="field">
+          <label for="s_heroImageFile">Homepage background photo</label>
+          <p class="hint">${s.heroImage ? 'A background photo is set.' : 'No background photo is set yet.'} Upload an image (max 2 MB), or paste an image web address below.</p>
+          <input type="file" id="s_heroImageFile" name="heroImageFile" accept="image/*" />
+          <input id="s_heroImageUrl" name="heroImageUrl" placeholder="https://… (optional)" value="${isUrl ? esc(s.heroImage) : ''}" />
+          <label class="check"><input type="checkbox" name="clearImage" /> Remove the background photo</label>
+        </div>
+        <label class="check"><input type="checkbox" name="bannerOn" ${s.bannerOn ? 'checked' : ''} /> Show the announcement banner</label>
+        <div class="field"><label for="s_bannerText">Banner text</label><input id="s_bannerText" name="bannerText" value="${esc(s.bannerText)}" /></div>
+        <label class="check"><input type="checkbox" name="onhResults" ${s.onhResults ? 'checked' : ''} /> Publish ONH 2027 winners on the website</label>
+        <div class="field"><label for="s_email">Contact email</label><input id="s_email" name="email" type="email" value="${esc(s.email)}" /></div>
+        <div class="field"><label for="s_phone">Contact telephone</label><input id="s_phone" name="phone" value="${esc(s.phone)}" /></div>
+        <div class="field"><label for="s_address">Office address</label><textarea id="s_address" name="address">${esc(s.address)}</textarea></div>
+        <div class="actions"><button class="btn primary" type="button" data-act="saveSettings">Save settings</button><span id="settingsSaved" style="color:var(--forest);font-size:14px"></span></div>
+      </form>`;
+  }
+
+  function renderMessages() {
+    const msgs = state.messages;
+    const head = `<div class="toolbar"><h2>Contact messages</h2></div>`;
+    if (!msgs.length) return head + `<p class="empty">No messages received yet.</p>`;
+    return head + msgs.map((m) => `<div class="panel" style="margin-bottom:14px">
+      <div class="meta">${esc(new Date(m.date).toLocaleString('en-GB'))} · ${esc(m.name)} · <a href="mailto:${esc(m.email)}">${esc(m.email)}</a></div>
+      <p class="pre" style="margin:0">${esc(m.message)}</p>
+      <div class="actions"><button class="btn small danger" type="button" data-act="delmsg" data-id="${esc(m.id)}">Delete message</button></div>
+    </div>`).join('');
+  }
+
+  function renderOverview() {
+    const counts = [
+      ['News & announcements', state.posts],
+      ['Legislation', state.laws],
+      ['Publications', state.publications],
+      ['Government members', state.members],
+      ['Institutions', state.institutions],
+      ['ONH participants', state.onhPeople],
+      ['Contact messages', state.messages],
+    ];
+    return `<div class="toolbar"><h2>Overview</h2></div>
+      <div class="stats">${counts.map(([l, arr]) => `<div class="stat"><b>${arr.filter((x) => x.published !== false).length}</b><span>${l} (${arr.length} total)</span></div>`).join('')}</div>
+      <div class="admin-note">Changes are saved to the Supabase database and are visible to every visitor once published.</div>
+      <div class="actions"><button class="btn" type="button" data-act="close">View the public website</button>
+      <button class="btn danger" type="button" data-act="reset">Delete all content and reset settings</button></div>`;
+  }
+
+  function renderAdmin() {
+    $('#adminNav').innerHTML = TABS.map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === adminTab ? 'active' : ''}">${l}</button>`).join('') +
+      `<button type="button" class="logout" data-act="logout">Sign out</button>`;
+    const main = $('#adminMain');
+    if (editing) { main.innerHTML = renderEditor(); return; }
+    if (adminTab === 'overview') main.innerHTML = renderOverview();
+    else if (adminTab === 'settings') main.innerHTML = renderSettings();
+    else if (adminTab === 'messages') main.innerHTML = renderMessages();
+    else main.innerHTML = renderList(adminTab);
+  }
+
+  async function saveCol(form) {
+    const key = form.dataset.col;
+    const cfg = COLS[key];
+    // Open the tab now, while the click is still a user action, so browsers don't block it.
+    const win = key === 'posts' ? window.open('about:blank', '_blank') : null;
+    const id = form.elements.namedItem('__id').value;
+    const existing = id ? state[key].find((x) => x.id === id) : null;
+    const obj = { id: id || uid(key) };
+    for (const f of cfg.fields) {
+      const el = form.elements.namedItem(f.k);
+      if (f.type === 'checkbox') obj[f.k] = el.checked;
+      else if (f.type === 'number') obj[f.k] = Number(el.value) || 0;
+      else if (f.type === 'file') {
+        const file = el.files[0];
+        if (file) {
+          if (file.size > MAX_FILE) { alert('Files must be 2 MB or smaller.'); if (win) win.close(); return; }
+          obj[f.k] = { name: file.name, data: await readFile(file) };
+        } else {
+          obj[f.k] = existing ? existing[f.k] : null;
+        }
+      } else obj[f.k] = el.value.trim();
+    }
+    obj.published = form.elements.namedItem('published').checked;
+    if (!(await attempt(() => writeItem(key, obj)))) { if (win) win.close(); return; }
+    editing = null;
+    await reload();
+    const url = pageUrl(key, obj.id);
+    if (win) win.location.href = url; else window.open(url, '_blank');
+  }
+
+  async function saveSettings(form) {
+    const f = form.elements;
+    const s = {
+      ...state.settings,
+      heroTitle: f.namedItem('heroTitle').value.trim(),
+      heroText: f.namedItem('heroText').value.trim(),
+      bannerOn: f.namedItem('bannerOn').checked,
+      bannerText: f.namedItem('bannerText').value.trim(),
+      onhResults: f.namedItem('onhResults').checked,
+      email: f.namedItem('email').value.trim(),
+      phone: f.namedItem('phone').value.trim(),
+      address: f.namedItem('address').value.trim(),
+    };
+    const url = f.namedItem('heroImageUrl').value.trim();
+    if (url) s.heroImage = url;
+    const file = f.namedItem('heroImageFile').files[0];
+    if (file) {
+      if (file.size > MAX_FILE) { alert('Background photo must be 2 MB or smaller.'); return; }
+      s.heroImage = await readFile(file);
+    }
+    if (f.namedItem('clearImage').checked) s.heroImage = '';
+    if (!(await attempt(async () => check(await sb.from('site_settings').update({ data: s }).eq('id', 1))))) return;
+    await reload();
+    const note = $('#settingsSaved');
+    if (note) note.textContent = 'Saved.';
+  }
+
+  function openAdmin() {
+    adminTab = 'overview';
+    editing = null;
+    $('#admin').hidden = false;
+    renderAdmin();
+  }
+  function closeAdmin() { $('#admin').hidden = true; editing = null; }
+
+  /* ---------- Events ---------- */
+  $('#menuBtn').addEventListener('click', () => {
+    const drawer = $('#drawer');
+    drawer.hidden = !drawer.hidden;
+    $('#menuBtn').setAttribute('aria-expanded', String(!drawer.hidden));
+  });
+  $('#drawer').querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    $('#drawer').hidden = true;
+    $('#menuBtn').setAttribute('aria-expanded', 'false');
+  }));
+
+  document.querySelectorAll('.langs button').forEach((btn) => btn.addEventListener('click', () => {
+    document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
+
+  $('#adminBtn').addEventListener('click', () => {
+    if (adminOk) openAdmin();
+    else { $('#loginModal').hidden = false; $('#loginUser').focus(); }
+  });
+  $('#loginCancel').addEventListener('click', () => { $('#loginModal').hidden = true; $('#loginErr').textContent = ''; });
+
+  async function doLogin() {
+    const u = $('#loginUser').value.trim();
+    const p = $('#loginPass').value;
+    const err = $('#loginErr');
+    if (!sb) { err.textContent = 'The database library did not load. Check your connection and reload.'; return; }
+    err.textContent = 'Signing in…';
+    const { error } = await sb.auth.signInWithPassword({ email: u, password: p });
+    if (error) { console.error('Sign-in error:', error); err.textContent = `Sign-in failed: ${describe(error)}`; return; }
+    await refreshAuth();
+    if (!adminOk) {
+      await sb.auth.signOut();
+      err.textContent = 'Signed in, but this account is not in the admins table. Run the admins SQL for this email.';
+      return;
+    }
+    err.textContent = '';
+    $('#loginForm').reset();
+    $('#loginModal').hidden = true;
+    await attempt(ensureSeeded);
+    await reload();
+    openAdmin();
+  }
+  $('#loginBtn').addEventListener('click', doLogin);
+  $('#loginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+  async function sendContact(form) {
+    const name = $('#name').value.trim();
+    const email = $('#email').value.trim();
+    const message = $('#message').value.trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+      alert('Please enter your name, a valid email address and a message.');
+      return;
+    }
+    const sent = await attempt(async () => check(await sb.from('messages').insert({ id: uid('msg'), name, email, message })));
+    if (!sent) return;
+    form.reset();
+    $('#thanks').hidden = false;
+  }
+  $('#contactSend').addEventListener('click', () => sendContact($('#contactForm')));
+
+  document.addEventListener('submit', async (e) => {
+    const kind = e.target.dataset && e.target.dataset.form;
+    if (!kind) return;
+    e.preventDefault();
+    if (kind === 'col') await saveCol(e.target);
+    else if (kind === 'settings') await saveSettings(e.target);
+  });
+
+  document.addEventListener('click', async (e) => {
+    const tab = e.target.closest('[data-tab]');
+    if (tab) { adminTab = tab.dataset.tab; editing = null; renderAdmin(); return; }
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const { act, col, id } = b.dataset;
+    if (act === 'new') { editing = { key: col, item: null }; renderAdmin(); }
+    else if (act === 'edit') { editing = { key: col, item: state[col].find((x) => x.id === id) }; renderAdmin(); }
+    else if (act === 'del') {
+      if (!confirm('Delete this item? This cannot be undone.')) return;
+      if (await attempt(async () => check(await sb.from('items').delete().eq('id', id)))) await reload();
+    } else if (act === 'pub') {
+      const it = state[col].find((x) => x.id === id);
+      if (await attempt(() => writeItem(col, { ...it, published: !it.published }))) await reload();
+    } else if (act === 'cancel') { editing = null; renderAdmin(); }
+    else if (act === 'delmsg') {
+      if (!confirm('Delete this message?')) return;
+      if (await attempt(async () => check(await sb.from('messages').delete().eq('id', id)))) await reload();
+    } else if (act === 'reset') {
+      if (!confirm('Delete ALL content and messages, and reset the website settings?')) return;
+      const ok = await attempt(async () => {
+        check(await sb.from('items').delete().neq('id', ''));
+        check(await sb.from('messages').delete().neq('id', ''));
+        check(await sb.from('site_settings').update({ data: {} }).eq('id', 1));
+      });
+      if (ok) await reload();
+    } else if (act === 'logout') {
+      if (sb) await sb.auth.signOut();
+      adminOk = false;
+      closeAdmin();
+      await reload();
+    } else if (act === 'save') { await saveCol($('#adminForm')); }
+    else if (act === 'saveSettings') { await saveSettings($('form[data-form="settings"]')); }
+    else if (act === 'close') closeAdmin();
+  });
+
+  async function init() {
+    renderPublic();
+    if (!sb) { alert('The database library did not load. Check your internet connection and reload the page.'); return; }
+    try {
+      await refreshAuth();
+      await loadAll();
+      if (adminOk && !state.settings.seeded) {
+        await ensureSeeded();
+        await loadAll();
+      }
+    } catch (e) {
+      console.error(e);
+      alert(`Could not load content from the database: ${describe(e)}`);
+    }
+    renderPublic();
+  }
+  window.addEventListener('hashchange', () => renderRoute(true));
+  init();
 })();
 </script>
-
 <div id="errBar" hidden style="position:fixed;left:0;right:0;bottom:0;background:#9e1b1b;color:#fff;padding:10px 16px;font:14px sans-serif;z-index:999"></div>
 <script>
-const showErr=msg=>{
- const b=document.getElementById('errBar');
- if(b){b.hidden=false;b.textContent='Problem: '+msg}
-};
-window.addEventListener('error',e=>showErr(e.message||'script error'));
-window.addEventListener('unhandledrejection',e=>showErr((e.reason&&(e.reason.message||JSON.stringify(e.reason)))||'promise error'));
+  // Shows any uncaught error on the page itself, so it is visible even without the developer console.
+  const showErr = (msg) => { const b = document.getElementById('errBar'); if (b) { b.hidden = false; b.textContent = 'Problem: ' + msg; } };
+  window.addEventListener('error', (e) => showErr(e.message || 'script error'));
+  window.addEventListener('unhandledrejection', (e) => showErr((e.reason && (e.reason.message || JSON.stringify(e.reason))) || 'promise error'));
 </script>
 </body>
 </html>
