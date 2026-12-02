@@ -6,7 +6,7 @@
   <title>Ostotch Government | Official Government Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --forest: #14503a;
@@ -273,6 +273,14 @@
     .dbody p { white-space: pre-line; margin: 0 0 18px; }
     .dsub { font-size: 22px; margin: 36px 0 14px; }
     .detail .dl { margin-top: 20px; }
+
+    /* Arabic (right-to-left) */
+    :root[dir="rtl"] body, :root[dir="rtl"] h1, :root[dir="rtl"] h2, :root[dir="rtl"] h3 { font-family: "Noto Sans Arabic", Inter, system-ui, sans-serif; }
+    :root[dir="rtl"] #siteMain *, :root[dir="rtl"] #detailPage *, :root[dir="rtl"] header *, :root[dir="rtl"] footer *, :root[dir="rtl"] .banner { letter-spacing: 0 !important; text-transform: none !important; }
+    :root[dir="rtl"] .hero::before { background: radial-gradient(900px 500px at 88% 18%, rgba(212,169,79,.16), transparent 60%), linear-gradient(270deg, rgba(8,36,26,.95) 0%, rgba(8,36,26,.78) 52%, rgba(8,36,26,.52) 100%); }
+    :root[dir="rtl"] .section-head h2::after { left: auto; right: 0; }
+    :root[dir="rtl"] .drawer a::after { content: "←"; transform: translateX(6px); }
+    :root[dir="rtl"] .drawer a:hover::after { transform: none; }
   </style>
 </head>
 <body>
@@ -282,11 +290,11 @@
     <div class="official">Official Government Portal</div>
     <div class="utility-right">
       <div class="langs" role="group" aria-label="Language">
-        <button type="button" aria-pressed="true">English</button>
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
         <span aria-hidden="true">|</span>
-        <button type="button" aria-pressed="false">Français</button>
+        <button type="button" data-lang="fr" aria-pressed="false">Français</button>
         <span aria-hidden="true">|</span>
-        <button type="button" aria-pressed="false">العربية</button>
+        <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
       </div>
       <a class="pill hide-sm" href="#contact">Accessibility</a>
       <a class="pill hide-sm" href="#legislation">Search Portal</a>
@@ -472,7 +480,7 @@
 </div>
 
 <!-- Admin dashboard -->
-<div class="admin" id="admin" hidden>
+<div class="admin" id="admin" dir="ltr" hidden>
   <aside>
     <div class="head"><span>Administration</span><strong>Ostotch Government</strong></div>
     <nav id="adminNav" aria-label="Admin sections"></nav>
@@ -514,40 +522,40 @@
     posts: { label: 'News & announcements', fields: [
       { k: 'type', label: 'Type', type: 'select', options: Object.entries(TYPE) },
       { k: 'date', label: 'Date', type: 'date', req: true },
-      { k: 'title', label: 'Title', type: 'text', req: true },
-      { k: 'body', label: 'Text', type: 'textarea' },
+      { k: 'title', label: 'Title', type: 'text', req: true, i18n: true },
+      { k: 'body', label: 'Text', type: 'textarea', i18n: true },
       { k: 'urgent', label: 'Show in the site banner', type: 'checkbox' },
     ]},
     laws: { label: 'Legislation', fields: [
       { k: 'kind', label: 'Type', type: 'select', options: Object.entries(LAW) },
       { k: 'number', label: 'Reference number', type: 'text' },
       { k: 'date', label: 'Date', type: 'date', req: true },
-      { k: 'title', label: 'Title', type: 'text', req: true },
-      { k: 'summary', label: 'Summary', type: 'textarea' },
+      { k: 'title', label: 'Title', type: 'text', req: true, i18n: true },
+      { k: 'summary', label: 'Summary', type: 'textarea', i18n: true },
       { k: 'file', label: 'Attached document (optional, max 2 MB)', type: 'file' },
     ]},
     publications: { label: 'Publications', fields: [
       { k: 'kind', label: 'Type', type: 'select', options: Object.entries(PUBK) },
       { k: 'date', label: 'Date', type: 'date', req: true },
-      { k: 'title', label: 'Title', type: 'text', req: true },
-      { k: 'summary', label: 'Summary', type: 'textarea' },
+      { k: 'title', label: 'Title', type: 'text', req: true, i18n: true },
+      { k: 'summary', label: 'Summary', type: 'textarea', i18n: true },
       { k: 'file', label: 'Attached document (optional, max 2 MB)', type: 'file' },
     ]},
     members: { label: 'Government members', fields: [
       { k: 'name', label: 'Full name', type: 'text', req: true },
-      { k: 'role', label: 'Role / position', type: 'text', req: true },
+      { k: 'role', label: 'Role / position', type: 'text', req: true, i18n: true },
       { k: 'order', label: 'Display order (1 = first)', type: 'number' },
-      { k: 'bio', label: 'Short biography', type: 'textarea' },
+      { k: 'bio', label: 'Short biography', type: 'textarea', i18n: true },
     ]},
     institutions: { label: 'Institutions', fields: [
-      { k: 'name', label: 'Name', type: 'text', req: true },
-      { k: 'summary', label: 'Summary', type: 'textarea' },
-      { k: 'mission', label: 'Mission', type: 'textarea' },
-      { k: 'head', label: 'Head of institution', type: 'text' },
+      { k: 'name', label: 'Name', type: 'text', req: true, i18n: true },
+      { k: 'summary', label: 'Summary', type: 'textarea', i18n: true },
+      { k: 'mission', label: 'Mission', type: 'textarea', i18n: true },
+      { k: 'head', label: 'Head of institution', type: 'text', i18n: true },
     ]},
     onhCats: { label: 'ONH categories', fields: [
-      { k: 'name', label: 'Name', type: 'text', req: true },
-      { k: 'description', label: 'Description', type: 'textarea' },
+      { k: 'name', label: 'Name', type: 'text', req: true, i18n: true },
+      { k: 'description', label: 'Description', type: 'textarea', i18n: true },
     ]},
     onhPeople: { label: 'ONH participants', fields: [
       { k: 'name', label: 'Participant name', type: 'text', req: true },
@@ -587,6 +595,12 @@
     email: 'contact@ostotch.example',
     phone: '+00 000 000 000',
     address: 'Civic Center, Avenue of the Republic, Ostotch',
+    heroTitle_fr: 'Bienvenue sur le portail du gouvernement d’Ostotch',
+    heroTitle_ar: 'مرحباً بكم في بوابة حكومة أوستوتش',
+    heroText_fr: 'Informations officielles, annonces gouvernementales et publications institutionnelles.',
+    heroText_ar: 'معلومات رسمية وإعلانات حكومية ومنشورات مؤسسية.',
+    address_fr: 'Centre civique, avenue de la République, Ostotch',
+    address_ar: 'المركز المدني، شارع الجمهورية، أوستوتش',
     seeded: false,
   });
 
@@ -600,13 +614,15 @@
   let adminTab = 'overview';
   let editing = null; // { key, item }
   let loaded = false; // true once the database has been read
+  let lang = 'en';    // current language: en, fr or ar
 
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const empty = (msg) => `<p class="empty">${esc(msg)}</p>`;
   const uid = (p) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   const today = () => new Date().toISOString().slice(0, 10);
-  const fmtDate = (iso) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+  const LOCALE = { en: 'en-GB', fr: 'fr-FR', ar: 'ar' };
+  const fmtDate = (iso, forceEn = false) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString(forceEn ? 'en-GB' : LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }) : '');
   const byDate = (arr) => [...arr].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const pub = (arr) => arr.filter((x) => x.published);
   const readFile = (file) => new Promise((resolve, reject) => {
@@ -617,7 +633,7 @@
   });
   const baseUrl = () => location.href.split('#')[0];
   const pageUrl = (col, id) => `${baseUrl()}#/item/${col}/${encodeURIComponent(id)}`;
-  const attach = (f) => (f && f.data ? `<a class="dl" href="${esc(f.data)}" download="${esc(f.name)}">Download ${esc(f.name)}</a>` : '');
+  const attach = (f) => (f && f.data ? `<a class="dl" href="${esc(f.data)}" download="${esc(f.name)}">${t('Download')} ${esc(f.name)}</a>` : '');
 
   /* ---------- Database ---------- */
   // Supabase returns { data, error }; turn errors into exceptions.
@@ -644,7 +660,26 @@
     const { id, published, ...data } = obj;
     return { id, collection, published: Boolean(published), data };
   };
-  const fromRow = (r) => ({ ...(r.data || {}), id: r.id, published: r.published });
+  // French and Arabic for the default items, so the starting content translates too.
+  const SEED_TR = {
+    m1: { role_fr: 'Maire d’Ostotch', role_ar: 'عمدة أوستوتش' },
+    m2: { role_fr: 'Président du conseil communautaire', role_ar: 'رئيس المجلس المجتمعي' },
+    m3: { role_fr: 'Secrétaire général', role_ar: 'الأمين العام' },
+    i1: { name_fr: 'Bureau de l’état civil', name_ar: 'مكتب السجل المدني', summary_fr: 'Délivre les actes d’état civil et tient les registres de résidence.', summary_ar: 'يصدر الوثائق المدنية ويحفظ سجلات السكن.' },
+    i2: { name_fr: 'Département des travaux urbains', name_ar: 'إدارة الأشغال الحضرية', summary_fr: 'Responsable des routes, de l’éclairage public, des parcs et de l’assainissement.', summary_ar: 'مسؤولة عن الطرق والإنارة العامة والحدائق وتصريف المياه.' },
+    i3: { name_fr: 'Service de santé publique', name_ar: 'مصلحة الصحة العامة', summary_fr: 'Coordonne les campagnes de vaccination et l’information sanitaire communautaire.', summary_ar: 'تنسق حملات التلقيح والتوعية الصحية المجتمعية.' },
+    i4: { name_fr: 'Bureau de l’éducation et de la culture', name_ar: 'مكتب التربية والثقافة', summary_fr: 'Soutient les écoles, les bibliothèques et les programmes culturels.', summary_ar: 'يدعم المدارس والمكتبات والبرامج الثقافية.' },
+    c1: { name_fr: 'Engagement civique', name_ar: 'العمل المدني', description_fr: 'Distingue les bénévoles et groupes qui servent leur quartier.', description_ar: 'تكرم المتطوعين والمجموعات الذين يخدمون أحياءهم.' },
+    c2: { name_fr: 'Innovation publique', name_ar: 'الابتكار العام', description_fr: 'Honore les améliorations des services publics et de l’accès numérique.', description_ar: 'تكرّم التحسينات في الخدمات العامة والوصول الرقمي.' },
+    c3: { name_fr: 'Culture et patrimoine', name_ar: 'الثقافة والتراث', description_fr: 'Célèbre les arts, le patrimoine local et l’éducation communautaire.', description_ar: 'تحتفي بالفنون والتراث المحلي والتعليم المجتمعي.' },
+    c4: { name_fr: 'Santé communautaire', name_ar: 'الصحة المجتمعية', description_fr: 'Reconnaît les initiatives qui améliorent le bien-être de la communauté.', description_ar: 'تقدر المبادرات التي تحسن رفاه المجتمع.' },
+  };
+  const fromRow = (r) => {
+    const base = { ...(r.data || {}), id: r.id, published: r.published };
+    const extra = SEED_TR[r.id] || {};
+    for (const k of Object.keys(extra)) if (base[k] === undefined || base[k] === '') base[k] = extra[k];
+    return base;
+  };
 
   async function refreshAuth() {
     adminOk = false;
@@ -687,6 +722,137 @@
     if (!$('#admin').hidden) renderAdmin();
   }
 
+  /* ---------- Languages ---------- */
+  // Text for labels on the site. English is the key; the value is the French and Arabic.
+  const STR = {
+    'Official Government Portal': { fr: 'Portail officiel du gouvernement', ar: 'البوابة الرسمية للحكومة' },
+    'Accessibility': { fr: 'Accessibilité', ar: 'إمكانية الوصول' },
+    'Search Portal': { fr: 'Rechercher', ar: 'بحث في البوابة' },
+    'Admin Area': { fr: 'Espace admin', ar: 'منطقة الإدارة' },
+    'Menu': { fr: 'Menu', ar: 'القائمة' },
+    'Ostotch Government': { fr: 'Gouvernement d’Ostotch', ar: 'حكومة أوستوتش' },
+    'Government': { fr: 'Gouvernement', ar: 'الحكومة' },
+    'Institutions': { fr: 'Institutions', ar: 'المؤسسات' },
+    'News & Press': { fr: 'Actualités & presse', ar: 'الأخبار والصحافة' },
+    'Legislation': { fr: 'Législation', ar: 'التشريعات' },
+    'Publications': { fr: 'Publications', ar: 'المنشورات' },
+    'ONH 2027': { fr: 'ONH 2027', ar: 'جوائز 2027' },
+    'Contact': { fr: 'Contact', ar: 'اتصل بنا' },
+    'Discover the Government': { fr: 'Découvrir le gouvernement', ar: 'اكتشف الحكومة' },
+    'Latest Announcements': { fr: 'Dernières annonces', ar: 'آخر الإعلانات' },
+    'About Ostotch Government': { fr: 'À propos du gouvernement d’Ostotch', ar: 'عن حكومة أوستوتش' },
+    'Ostotch Government serves the residents of a fictional community through its elected council, its public institutions and transparent public services.': { fr: 'Le gouvernement d’Ostotch sert les habitants d’une communauté fictive à travers son conseil élu, ses institutions publiques et des services transparents.', ar: 'تخدم حكومة أوستوتش سكان مجتمع افتراضي من خلال مجلسها المنتخب ومؤسساتها العامة وخدماتها الشفافة.' },
+    'Announcements & News': { fr: 'Annonces & actualités', ar: 'الإعلانات والأخبار' },
+    'Government Institutions': { fr: 'Institutions gouvernementales', ar: 'المؤسسات الحكومية' },
+    'Ostotch National Honors': { fr: 'Distinctions nationales d’Ostotch', ar: 'جوائز أوستوتش الوطنية' },
+    'ONH 2027 · First Edition': { fr: 'ONH 2027 · Première édition', ar: 'جوائز 2027 · الدورة الأولى' },
+    'The Ostotch National Honors celebrate people and organisations who strengthen the community.': { fr: 'Les Distinctions nationales d’Ostotch célèbrent les personnes et organisations qui renforcent la communauté.', ar: 'تحتفي جوائز أوستوتش الوطنية بالأشخاص والمؤسسات الذين يعززون المجتمع.' },
+    'Winners': { fr: 'Lauréats', ar: 'الفائزون' },
+    'Winners will be announced here once the jury has completed its deliberations.': { fr: 'Les lauréats seront annoncés ici une fois les délibérations du jury terminées.', ar: 'سيُعلن الفائزون هنا فور أن تنتهي لجنة التحكيم من مداولاتها.' },
+    'Full name': { fr: 'Nom complet', ar: 'الاسم الكامل' },
+    'Email address': { fr: 'Adresse e-mail', ar: 'البريد الإلكتروني' },
+    'Email': { fr: 'E-mail', ar: 'البريد الإلكتروني' },
+    'Message': { fr: 'Message', ar: 'الرسالة' },
+    'Send message': { fr: 'Envoyer le message', ar: 'إرسال الرسالة' },
+    'Thank you. Your message has been received.': { fr: 'Merci. Votre message a bien été reçu.', ar: 'شكراً لك. تم استلام رسالتك.' },
+    'Official contact information': { fr: 'Coordonnées officielles', ar: 'معلومات الاتصال الرسمية' },
+    'Address': { fr: 'Adresse', ar: 'العنوان' },
+    'Telephone': { fr: 'Téléphone', ar: 'الهاتف' },
+    'Frequently asked questions': { fr: 'Questions fréquentes', ar: 'الأسئلة الشائعة' },
+    'How can I obtain a copy of a published law?': { fr: 'Comment obtenir une copie d’une loi publiée ?', ar: 'كيف يمكنني الحصول على نسخة من قانون منشور؟' },
+    'Find the text under Legislation and use the download link, or contact the civil registry office.': { fr: 'Trouvez le texte dans la rubrique Législation et utilisez le lien de téléchargement, ou contactez le bureau de l’état civil.', ar: 'اعثر على النص في قسم التشريعات واستخدم رابط التحميل، أو تواصل مع مكتب السجل المدني.' },
+    'When are the ONH 2027 results published?': { fr: 'Quand les résultats ONH 2027 seront-ils publiés ?', ar: 'متى ستُنشر نتائج جوائز 2027؟' },
+    'Results are published on this site as soon as the jury has finalised its decisions.': { fr: 'Les résultats seront publiés sur ce site dès que le jury aura finalisé ses décisions.', ar: 'ستُنشر النتائج على هذا الموقع فور أن تنتهي لجنة التحكيم من قراراتها.' },
+    'Who can I contact about a public service?': { fr: 'Qui contacter pour un service public ?', ar: 'من أتصل به بشأن خدمة عامة؟' },
+    'Use the form above or visit the page of the responsible institution.': { fr: 'Utilisez le formulaire ci-dessus ou consultez la page de l’institution responsable.', ar: 'استخدم نموذج الاتصال أعلاه أو اطلع على صفحة المؤسسة المسؤولة.' },
+    'Quick links': { fr: 'Liens rapides', ar: 'روابط سريعة' },
+    'Official Government Portal of a fictional community.': { fr: 'Portail officiel d’une communauté fictive.', ar: 'البوابة الرسمية لمجتمع افتراضي.' },
+    '© 2026 Ostotch Government. A fictional community project for demonstration purposes.': { fr: '© 2026 Gouvernement d’Ostotch. Projet communautaire fictif à des fins de démonstration.', ar: '© 2026 حكومة أوستوتش. مشروع مجتمعي افتراضي لأغراض العرض التوضيحي.' },
+    'Administration': { fr: 'Administration', ar: 'الإدارة' },
+    'Sign in': { fr: 'Connexion', ar: 'تسجيل الدخول' },
+    'Password': { fr: 'Mot de passe', ar: 'كلمة المرور' },
+    'Cancel': { fr: 'Annuler', ar: 'إلغاء' },
+    'Back to the website': { fr: 'Retour au site', ar: 'العودة إلى الموقع' },
+    'View': { fr: 'Voir', ar: 'عرض' },
+    'Download': { fr: 'Télécharger', ar: 'تحميل' },
+    'Loading…': { fr: 'Chargement…', ar: 'جارٍ التحميل…' },
+    'Not available': { fr: 'Non disponible', ar: 'غير متاح' },
+    'This item could not be found': { fr: 'Élément introuvable', ar: 'تعذر العثور على هذا العنصر' },
+    'It may have been removed, or it has not been published yet.': { fr: 'Il a peut-être été supprimé ou n’a pas encore été publié.', ar: 'ربما تمت إزالته، أو لم يتم نشره بعد.' },
+    'Draft: visible to admins only': { fr: 'Brouillon : visible par les administrateurs uniquement', ar: 'مسودة: مرئية للمشرفين فقط' },
+    'Qualified participants': { fr: 'Candidats qualifiés', ar: 'المترشحون المؤهلون' },
+    'Qualified': { fr: 'Qualifié', ar: 'مؤهَّل' },
+    'Mission': { fr: 'Mission', ar: 'المهمة' },
+    'Winner': { fr: 'Lauréat', ar: 'فائز' },
+    'participant': { fr: 'participant', ar: 'مشارك' },
+    'participants': { fr: 'participants', ar: 'مشاركون' },
+    'Announcement': { fr: 'Annonce', ar: 'إعلان' },
+    'News': { fr: 'Actualité', ar: 'خبر' },
+    'Press release': { fr: 'Communiqué de presse', ar: 'بيان صحفي' },
+    'Law': { fr: 'Loi', ar: 'قانون' },
+    'Regulation': { fr: 'Règlement', ar: 'نظام' },
+    'Decision': { fr: 'Décision', ar: 'قرار' },
+    'Report': { fr: 'Rapport', ar: 'تقرير' },
+    'Public notice': { fr: 'Avis public', ar: 'إشعار عام' },
+    'Document': { fr: 'Document', ar: 'وثيقة' },
+    'Institution': { fr: 'Institution', ar: 'مؤسسة' },
+    'Publication': { fr: 'Publication', ar: 'منشور' },
+    'ONH category': { fr: 'Catégorie ONH', ar: 'فئة الجوائز' },
+    'ONH participant': { fr: 'Participant ONH', ar: 'مشارك في الجوائز' },
+    'News & announcements': { fr: 'Actualités & annonces', ar: 'الأخبار والإعلانات' },
+    'No announcements have been published yet.': { fr: 'Aucune annonce n’a encore été publiée.', ar: 'لم يتم نشر أي إعلان بعد.' },
+    'No government members have been listed yet.': { fr: 'Aucun membre du gouvernement n’est encore répertorié.', ar: 'لم تتم إضافة أعضاء للحكومة بعد.' },
+    'No institutions listed.': { fr: 'Aucune institution répertoriée.', ar: 'لا توجد مؤسسات مدرجة.' },
+    'No legislation has been published yet.': { fr: 'Aucun texte législatif n’a encore été publié.', ar: 'لم يتم نشر أي تشريع بعد.' },
+    'No publications have been published yet.': { fr: 'Aucune publication n’a encore été diffusée.', ar: 'لم يتم نشر أي منشورات بعد.' },
+    'Signing in…': { fr: 'Connexion en cours…', ar: 'جارٍ تسجيل الدخول…' },
+    'Sign-in failed:': { fr: 'Échec de la connexion :', ar: 'فشل تسجيل الدخول:' },
+    'Please enter your name, a valid email address and a message.': { fr: 'Veuillez saisir votre nom, une adresse e-mail valide et un message.', ar: 'يرجى إدخال اسمك وبريد إلكتروني صالح ورسالة.' },
+  };
+  const REV = new Map();
+  for (const en of Object.keys(STR)) for (const l of ['fr', 'ar']) REV.set(STR[en][l], en);
+
+  // Translate a label. Returns English when the current language is English or the label has no translation.
+  const t = (text) => (lang === 'en' || !text ? text : (STR[text]?.[lang] || text));
+  // Translate a content field, e.g. tr(post, 'title') reads title_fr or title_ar, falling back to English.
+  const tr = (obj, key) => {
+    if (!obj) return '';
+    const v = lang !== 'en' ? obj[`${key}_${lang}`] : '';
+    return v || obj[key] || '';
+  };
+
+  // Translate the fixed text already written in the page (menus, headings, labels).
+  // The admin area is excluded: it stays in English, and so do the post cards and item pages, which are generated from data.
+  function translatePage() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
+        if (n.parentElement?.closest('#admin, script, style, #errBar, .pcard, #detailPage')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const raw = node.textContent;
+      const key = raw.trim();
+      const en = REV.has(key) ? REV.get(key) : key;
+      if (!(en in STR)) continue;
+      const out = t(en);
+      if (out !== key) node.textContent = raw.replace(key, () => out);
+    }
+  }
+
+  function setLang(next) {
+    lang = ['en', 'fr', 'ar'].includes(next) ? next : 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { safeStorage.setItem('ostotch-lang', lang); } catch (e) { /* storage blocked */ }
+    renderPublic();
+    translatePage();
+  }
+
   /* ---------- Public site ---------- */
   // A clickable card with a title and introduction. The View button appears on hover and opens the item page.
   const card = (col, it, { kicker = '', title, intro = '' }) => `
@@ -694,56 +860,56 @@
       ${kicker ? `<span class="pk">${esc(kicker)}</span>` : ''}
       <h3>${esc(title)}</h3>
       ${intro ? `<p class="pintro">${esc(intro)}</p>` : ''}
-      <span class="pview"><span class="pview-btn">View</span></span>
+      <span class="pview"><span class="pview-btn">${t('View')}</span></span>
     </a>`;
 
   function renderPublic() {
     const s = state.settings;
     $('#home').style.setProperty('--hero-photo', s.heroImage ? `url("${s.heroImage}")` : 'none');
-    $('#heroTitle').textContent = s.heroTitle;
-    $('#heroText').textContent = s.heroText;
-    $('#banner').hidden = !(s.bannerOn && s.bannerText);
-    $('#bannerText').textContent = s.bannerText;
+    $('#heroTitle').textContent = tr(s, 'heroTitle');
+    $('#heroText').textContent = tr(s, 'heroText');
+    $('#banner').hidden = !(s.bannerOn && tr(s, 'bannerText'));
+    $('#bannerText').textContent = tr(s, 'bannerText');
 
     const news = byDate(pub(state.posts));
     $('#newsList').innerHTML = news.length
-      ? news.map((p) => card('posts', p, { kicker: `${fmtDate(p.date)} · ${TYPE[p.type] || ''}`, title: p.title, intro: p.body })).join('')
-      : empty('No announcements have been published yet.');
+      ? news.map((p) => card('posts', p, { kicker: `${fmtDate(p.date)} · ${t(TYPE[p.type] || '')}`, title: tr(p, 'title'), intro: tr(p, 'body') })).join('')
+      : empty(t('No announcements have been published yet.'));
 
     const members = pub(state.members).sort((a, b) => (a.order || 0) - (b.order || 0));
     $('#govList').innerHTML = members.length
-      ? members.map((m) => card('members', m, { kicker: m.role, title: m.name, intro: m.bio })).join('')
-      : empty('No government members have been listed yet.');
+      ? members.map((m) => card('members', m, { kicker: tr(m, 'role'), title: m.name, intro: tr(m, 'bio') })).join('')
+      : empty(t('No government members have been listed yet.'));
 
     const inst = pub(state.institutions);
     $('#instList').innerHTML = inst.length
-      ? inst.map((i) => card('institutions', i, { kicker: i.head, title: i.name, intro: i.summary })).join('')
-      : empty('No institutions listed.');
+      ? inst.map((i) => card('institutions', i, { kicker: tr(i, 'head'), title: tr(i, 'name'), intro: tr(i, 'summary') })).join('')
+      : empty(t('No institutions listed.'));
 
     const laws = byDate(pub(state.laws));
     $('#lawList').innerHTML = laws.length
-      ? laws.map((l) => card('laws', l, { kicker: [LAW[l.kind], l.number].filter(Boolean).join(' · '), title: l.title, intro: l.summary })).join('')
-      : empty('No legislation has been published yet.');
+      ? laws.map((l) => card('laws', l, { kicker: [t(LAW[l.kind] || ''), l.number].filter(Boolean).join(' · '), title: tr(l, 'title'), intro: tr(l, 'summary') })).join('')
+      : empty(t('No legislation has been published yet.'));
 
     const pubs = byDate(pub(state.publications));
     $('#pubList').innerHTML = pubs.length
-      ? pubs.map((p) => card('publications', p, { kicker: `${PUBK[p.kind] || ''} · ${fmtDate(p.date)}`, title: p.title, intro: p.summary })).join('')
-      : empty('No publications have been published yet.');
+      ? pubs.map((p) => card('publications', p, { kicker: `${t(PUBK[p.kind] || '')} · ${fmtDate(p.date)}`, title: tr(p, 'title'), intro: tr(p, 'summary') })).join('')
+      : empty(t('No publications have been published yet.'));
 
     const people = pub(state.onhPeople);
     $('#onhCats').innerHTML = pub(state.onhCats).map((c) => {
       const n = people.filter((p) => p.categoryId === c.id).length;
-      return card('onhCats', c, { kicker: `${n} ${n === 1 ? 'participant' : 'participants'}`, title: c.name, intro: c.description });
+      return card('onhCats', c, { kicker: `${n} ${t(n === 1 ? 'participant' : 'participants')}`, title: tr(c, 'name'), intro: tr(c, 'description') });
     }).join('');
     const winners = people.filter((p) => p.status === 'winner');
     $('#onhWinners').innerHTML = s.onhResults && winners.length
       ? `<div class="grid">${winners.map((w) => `<div class="card"><h3>${esc(w.name)}</h3></div>`).join('')}</div>`
-      : `<p style="color:rgba(255,255,255,.85);margin:0">Winners will be announced here once the jury has completed its deliberations.</p>`;
+      : `<p style="color:rgba(255,255,255,.85);margin:0">${esc(t('Winners will be announced here once the jury has completed its deliberations.'))}</p>`;
 
-    $('#cAddress').textContent = s.address;
+    $('#cAddress').textContent = tr(s, 'address');
     $('#cEmail').textContent = s.email;
     $('#cPhone').textContent = s.phone;
-    $('#fAddress').textContent = s.address;
+    $('#fAddress').textContent = tr(s, 'address');
     $('#fEmail').textContent = s.email;
     renderRoute();
   }
@@ -755,37 +921,44 @@
   };
 
   function detailHtml(col, id) {
-    const wrap = (inner) => `<div class="wrap"><a class="back" href="#home">← Back to the website</a>${inner}</div>`;
-    if (!loaded) return wrap('<p class="kicker">Loading…</p>');
+    const arrow = lang === 'ar' ? '→' : '←';
+    const wrap = (inner) => `<div class="wrap"><a class="back" href="#home">${arrow} ${esc(t('Back to the website'))}</a>${inner}</div>`;
+    if (!loaded) return wrap(`<p class="kicker">${esc(t('Loading…'))}</p>`);
     const it = (state[col] || []).find((x) => x.id === id);
     if (!it || (it.published === false && !adminOk)) {
-      return wrap('<p class="kicker">Not available</p><h1>This item could not be found</h1><div class="dbody"><p>It may have been removed, or it has not been published yet.</p></div>');
+      return wrap(`<p class="kicker">${esc(t('Not available'))}</p><h1>${esc(t('This item could not be found'))}</h1><div class="dbody"><p>${esc(t('It may have been removed, or it has not been published yet.'))}</p></div>`);
     }
-    let title = it.title || it.name || '';
+    let title = '';
     let meta = [];
     let paras = [];
     let extra = '';
-    if (col === 'posts') { meta = [fmtDate(it.date), TYPE[it.type]]; paras = [it.body]; }
-    else if (col === 'laws') { meta = [LAW[it.kind], it.number, fmtDate(it.date)]; paras = [it.summary]; extra = attach(it.file); }
-    else if (col === 'publications') { meta = [PUBK[it.kind], fmtDate(it.date)]; paras = [it.summary]; extra = attach(it.file); }
-    else if (col === 'members') { meta = [it.role]; paras = [it.bio]; }
+    if (col === 'posts') { title = tr(it, 'title'); meta = [fmtDate(it.date), t(TYPE[it.type] || '')]; paras = [tr(it, 'body')]; }
+    else if (col === 'laws') { title = tr(it, 'title'); meta = [t(LAW[it.kind] || ''), it.number, fmtDate(it.date)]; paras = [tr(it, 'summary')]; extra = attach(it.file); }
+    else if (col === 'publications') { title = tr(it, 'title'); meta = [t(PUBK[it.kind] || ''), fmtDate(it.date)]; paras = [tr(it, 'summary')]; extra = attach(it.file); }
+    else if (col === 'members') { title = it.name; meta = [tr(it, 'role')]; paras = [tr(it, 'bio')]; }
     else if (col === 'institutions') {
-      meta = it.head ? [it.head] : [];
-      paras = [it.summary];
-      extra = it.mission ? `<h3 class="dsub">Mission</h3><div class="dbody"><p>${esc(it.mission)}</p></div>` : '';
+      title = tr(it, 'name');
+      meta = [tr(it, 'head')];
+      paras = [tr(it, 'summary')];
+      const mission = tr(it, 'mission');
+      extra = mission ? `<h3 class="dsub">${esc(t('Mission'))}</h3><div class="dbody"><p>${esc(mission)}</p></div>` : '';
     }
     else if (col === 'onhCats') {
-      paras = [it.description];
+      title = tr(it, 'name');
+      paras = [tr(it, 'description')];
       const ppl = pub(state.onhPeople).filter((p) => p.categoryId === it.id);
       extra = ppl.length
-        ? `<h3 class="dsub">Qualified participants</h3><ul class="people">${ppl.map((p) => `<li>${esc(p.name)}${p.status === 'winner' ? ' <span class="tag red">Winner</span>' : ''}</li>`).join('')}</ul>`
+        ? `<h3 class="dsub">${esc(t('Qualified participants'))}</h3><ul class="people">${ppl.map((p) => `<li>${esc(p.name)}${p.status === 'winner' ? ` <span class="tag red">${esc(t('Winner'))}</span>` : ''}</li>`).join('')}</ul>`
         : '';
     }
-    else if (col === 'onhPeople') { meta = [state.onhCats.find((c) => c.id === it.categoryId)?.name, it.status]; }
-    else return wrap('<h1>Not available</h1>');
-    const draft = it.published === false ? '<span class="tag red">Draft: visible to admins only</span>' : '';
+    else if (col === 'onhPeople') {
+      title = it.name;
+      meta = [tr(state.onhCats.find((c) => c.id === it.categoryId), 'name'), t(it.status === 'winner' ? 'Winner' : 'Qualified')];
+    }
+    else return wrap(`<h1>${esc(t('Not available'))}</h1>`);
+    const draft = it.published === false ? `<span class="tag red">${esc(t('Draft: visible to admins only'))}</span>` : '';
     return wrap(`
-      <p class="kicker">${esc(KIND_LABEL[col] || '')}</p>
+      <p class="kicker">${esc(t(KIND_LABEL[col] || ''))}</p>
       <h1>${esc(title)}</h1>
       <div class="dmeta">${draft}${meta.filter(Boolean).map((m) => `<span>${esc(m)}</span>`).join('')}</div>
       <div class="dbody">${paras.filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
@@ -839,9 +1012,9 @@
   }
 
   function subtitle(key, it) {
-    if (key === 'posts') return `${fmtDate(it.date)} · ${TYPE[it.type] || ''}`;
-    if (key === 'laws') return `${it.number || ''} ${fmtDate(it.date)}`.trim();
-    if (key === 'publications') return `${PUBK[it.kind] || ''} · ${fmtDate(it.date)}`;
+    if (key === 'posts') return `${fmtDate(it.date, true)} · ${TYPE[it.type] || ''}`;
+    if (key === 'laws') return `${it.number || ''} ${fmtDate(it.date, true)}`.trim();
+    if (key === 'publications') return `${PUBK[it.kind] || ''} · ${fmtDate(it.date, true)}`;
     if (key === 'members') return it.role;
     if (key === 'institutions') return it.head || it.summary || '';
     if (key === 'onhPeople') return `${state.onhCats.find((c) => c.id === it.categoryId)?.name || '—'} · ${it.status}`;
@@ -872,14 +1045,14 @@
   function fieldHtml(f, v) {
     const id = `f_${f.k}`;
     const req = f.req ? 'required' : '';
-    if (f.type === 'textarea') return `<div class="field"><label for="${id}">${esc(f.label)}</label><textarea id="${id}" name="${f.k}">${esc(v)}</textarea></div>`;
+    if (f.type === 'textarea') return `<div class="field"><label for="${id}">${esc(f.label)}</label><textarea id="${id}" name="${f.k}"${/_ar$/.test(f.k) ? ' dir="rtl"' : ''}>${esc(v)}</textarea></div>`;
     if (f.type === 'checkbox') return `<label class="check"><input type="checkbox" id="${id}" name="${f.k}" ${v ? 'checked' : ''}> ${esc(f.label)}</label>`;
     if (f.type === 'select') {
       const opts = f.options === 'cats' ? state.onhCats.map((c) => [c.id, c.name]) : f.options;
       return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" name="${f.k}">${opts.map(([val, lab]) => `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select></div>`;
     }
     if (f.type === 'file') return `<div class="field"><label for="${id}">${esc(f.label)}</label>${v && v.name ? `<p class="hint">Current file: ${esc(v.name)} (choose a new file only to replace it)</p>` : ''}<input type="file" id="${id}" name="${f.k}" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" /></div>`;
-    return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${f.k}" type="${f.type}" value="${esc(v)}" ${req} /></div>`;
+    return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${f.k}"${/_ar$/.test(f.k) ? ' dir="rtl"' : ''} type="${f.type}" value="${esc(v)}" ${req} /></div>`;
   }
 
   function renderEditor() {
@@ -889,10 +1062,18 @@
     return `<div class="toolbar"><h2>${item ? 'Edit' : 'Add new'} · ${cfg.label}</h2><button class="btn" type="button" data-act="cancel">Cancel</button></div>
       <form class="panel" id="adminForm" data-form="col" data-col="${key}" novalidate>
         <input type="hidden" name="__id" value="${esc(item ? item.id : '')}" />
-        ${cfg.fields.map((f) => fieldHtml(f, vals[f.k])).join('')}
+        ${cfg.fields.map((f) => fieldHtml(f, vals[f.k]) + (f.i18n ? ['fr', 'ar'].map((l) => fieldHtml({ k: `${f.k}_${l}`, label: `${f.label} (${l === 'fr' ? 'Français' : 'العربية'})`, type: f.type === 'textarea' ? 'textarea' : 'text' }, vals[`${f.k}_${l}`])).join('') : '')).join('')}
         <label class="check"><input type="checkbox" name="published" ${vals.published ? 'checked' : ''} /> Published (visible on the website)</label>
         <div class="actions"><button class="btn primary" type="button" data-act="save">Save</button><button class="btn" type="button" data-act="cancel">Cancel</button></div>
       </form>`;
+  }
+
+  function biField(k, label, multiline = false) {
+    const s = state.settings;
+    const row = (suffix, lbl, val, rtl) => (multiline
+      ? `<div class="field"><label for="s_${k}${suffix}">${lbl}</label><textarea id="s_${k}${suffix}" name="${k}${suffix}"${rtl ? ' dir="rtl"' : ''}>${esc(val)}</textarea></div>`
+      : `<div class="field"><label for="s_${k}${suffix}">${lbl}</label><input id="s_${k}${suffix}" name="${k}${suffix}"${rtl ? ' dir="rtl"' : ''} value="${esc(val)}" /></div>`);
+    return row('', label, s[k], false) + row('_fr', `${label} (Français)`, s[`${k}_fr`], false) + row('_ar', `${label} (العربية)`, s[`${k}_ar`], true);
   }
 
   function renderSettings() {
@@ -900,8 +1081,8 @@
     const isUrl = s.heroImage && !s.heroImage.startsWith('data:');
     return `<div class="toolbar"><h2>Website settings</h2></div>
       <form class="panel" data-form="settings">
-        <div class="field"><label for="s_heroTitle">Homepage title</label><input id="s_heroTitle" name="heroTitle" value="${esc(s.heroTitle)}" /></div>
-        <div class="field"><label for="s_heroText">Homepage text</label><textarea id="s_heroText" name="heroText">${esc(s.heroText)}</textarea></div>
+        ${biField('heroTitle', 'Homepage title')}
+        ${biField('heroText', 'Homepage text', true)}
         <div class="field">
           <label for="s_heroImageFile">Homepage background photo</label>
           <p class="hint">${s.heroImage ? 'A background photo is set.' : 'No background photo is set yet.'} Upload an image (max 2 MB), or paste an image web address below.</p>
@@ -910,11 +1091,11 @@
           <label class="check"><input type="checkbox" name="clearImage" /> Remove the background photo</label>
         </div>
         <label class="check"><input type="checkbox" name="bannerOn" ${s.bannerOn ? 'checked' : ''} /> Show the announcement banner</label>
-        <div class="field"><label for="s_bannerText">Banner text</label><input id="s_bannerText" name="bannerText" value="${esc(s.bannerText)}" /></div>
+        ${biField('bannerText', 'Banner text')}
         <label class="check"><input type="checkbox" name="onhResults" ${s.onhResults ? 'checked' : ''} /> Publish ONH 2027 winners on the website</label>
         <div class="field"><label for="s_email">Contact email</label><input id="s_email" name="email" type="email" value="${esc(s.email)}" /></div>
         <div class="field"><label for="s_phone">Contact telephone</label><input id="s_phone" name="phone" value="${esc(s.phone)}" /></div>
-        <div class="field"><label for="s_address">Office address</label><textarea id="s_address" name="address">${esc(s.address)}</textarea></div>
+        ${biField('address', 'Office address', true)}
         <div class="actions"><button class="btn primary" type="button" data-act="saveSettings">Save settings</button><span id="settingsSaved" style="color:var(--forest);font-size:14px"></span></div>
       </form>`;
   }
@@ -980,6 +1161,10 @@
         }
       } else obj[f.k] = el.value.trim();
     }
+    for (const f of cfg.fields) {
+      if (!f.i18n) continue;
+      for (const l of ['fr', 'ar']) obj[`${f.k}_${l}`] = (form.elements.namedItem(`${f.k}_${l}`)?.value || '').trim();
+    }
     obj.published = form.elements.namedItem('published').checked;
     if (!(await attempt(() => writeItem(key, obj)))) { if (win) win.close(); return; }
     editing = null;
@@ -1001,6 +1186,9 @@
       phone: f.namedItem('phone').value.trim(),
       address: f.namedItem('address').value.trim(),
     };
+    for (const k of ['heroTitle', 'heroText', 'bannerText', 'address']) {
+      for (const l of ['fr', 'ar']) s[`${k}_${l}`] = (f.namedItem(`${k}_${l}`)?.value || '').trim();
+    }
     const url = f.namedItem('heroImageUrl').value.trim();
     if (url) s.heroImage = url;
     const file = f.namedItem('heroImageFile').files[0];
@@ -1034,9 +1222,7 @@
     $('#menuBtn').setAttribute('aria-expanded', 'false');
   }));
 
-  document.querySelectorAll('.langs button').forEach((btn) => btn.addEventListener('click', () => {
-    document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-  }));
+  document.querySelectorAll('.langs button').forEach((btn) => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
 
   $('#adminBtn').addEventListener('click', () => {
     if (adminOk) openAdmin();
@@ -1049,9 +1235,9 @@
     const p = $('#loginPass').value;
     const err = $('#loginErr');
     if (!sb) { err.textContent = 'The database library did not load. Check your connection and reload.'; return; }
-    err.textContent = 'Signing in…';
+    err.textContent = t('Signing in…');
     const { error } = await sb.auth.signInWithPassword({ email: u, password: p });
-    if (error) { console.error('Sign-in error:', error); err.textContent = `Sign-in failed: ${describe(error)}`; return; }
+    if (error) { console.error('Sign-in error:', error); err.textContent = `${t('Sign-in failed:')} ${describe(error)}`; return; }
     await refreshAuth();
     if (!adminOk) {
       await sb.auth.signOut();
@@ -1073,7 +1259,7 @@
     const email = $('#email').value.trim();
     const message = $('#message').value.trim();
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
-      alert('Please enter your name, a valid email address and a message.');
+      alert(t('Please enter your name, a valid email address and a message.'));
       return;
     }
     const sent = await attempt(async () => check(await sb.from('messages').insert({ id: uid('msg'), name, email, message })));
@@ -1128,7 +1314,7 @@
   });
 
   async function init() {
-    renderPublic();
+    setLang(safeStorage.getItem('ostotch-lang') || 'en');
     if (!sb) { alert('The database library did not load. Check your internet connection and reload the page.'); return; }
     try {
       await refreshAuth();
